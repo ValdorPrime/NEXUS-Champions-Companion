@@ -156,14 +156,25 @@ function App() {
   },[])
   useEffect(()=>{
     const nodes=Array.from(document.querySelectorAll<HTMLElement>('.reveal'))
-    if(!('IntersectionObserver' in window)){nodes.forEach(node=>node.classList.add('is-visible'));return}
-    const observer=new IntersectionObserver(entries=>{
+    const pieces=Array.from(document.querySelectorAll<HTMLElement>('.puzzle-piece'))
+    if(!('IntersectionObserver' in window)){
+      nodes.forEach(node=>node.classList.add('is-visible'))
+      pieces.forEach(node=>node.classList.add('piece-visible'))
+      return
+    }
+    const revealObserver=new IntersectionObserver(entries=>{
       entries.forEach(entry=>{
-        if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}
+        if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target)}
       })
-    },{threshold:0.12,rootMargin:'0px 0px -35px 0px'})
-    nodes.forEach(node=>observer.observe(node))
-    return ()=>observer.disconnect()
+    },{threshold:0.08,rootMargin:'0px 0px -20px 0px'})
+    const pieceObserver=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){entry.target.classList.add('piece-visible');pieceObserver.unobserve(entry.target)}
+      })
+    },{threshold:0.08,rootMargin:'0px 0px -12px 0px'})
+    nodes.forEach(node=>revealObserver.observe(node))
+    pieces.forEach(node=>pieceObserver.observe(node))
+    return ()=>{revealObserver.disconnect();pieceObserver.disconnect()}
   },[section])
   const allPokemon=useMemo(()=>{
     const base=data?.roster||[]
