@@ -22,7 +22,17 @@ A mobile-first competitive companion for Pokémon Champions, focused on Singles 
 ## Data policy
 Regulation updates must be versioned and traceable to sources. Each data record should carry provenance and a last-verified date. If official information is unavailable, the UI must mark the field as unverified.
 
+## Current implementation (0.2.0)
+- Responsive React + TypeScript interface.
+- Singles / Doubles format selector.
+- Six editable team slots with species, nickname, held item, ability, nature, and four move fields.
+- Local team save/load/delete using browser storage.
+- JSON team export.
+- Basic duplicate species and held-item warnings.
+- Initial M-D additions list is provided as suggestions only; it is not the full legal roster.
+- GitHub Actions production-build workflow.
+
 ## Development
-This repository will use a responsive React + TypeScript application. The initial visual prototype will be followed by verified game data and functional competitive tools.
+Install dependencies with `npm install`, then run `npm run dev`. Run `npm run build` to type-check and create a production build.
 
 Pokémon and Pokémon Champions are trademarks of their respective owners. This is an unofficial fan-made companion and is not affiliated with or endorsed by Nintendo, The Pokémon Company, or GAME FREAK.
