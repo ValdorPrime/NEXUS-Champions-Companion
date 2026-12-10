@@ -266,3 +266,68 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .slot-pokemon-sprite{width:52px;height:52px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 5px 8px #0009);animation:slotArrival .65s cubic-bezier(.2,.8,.2,1) both}
 @keyframes slotArrival{from{opacity:0;transform:translateX(-28px) translateY(7px) scale(.7)}65%{transform:translateX(4px) translateY(-3px) scale(1.08)}to{opacity:1;transform:translateX(0) translateY(0) scale(1)}}
 .team-slot.occupied .slot-species{max-width:95%}
+
+
+/* NEXUS 0.6 — Pokémon Champions identity and unified interaction cards */
+.top-status,.hero-meta,.hero-index,.format-note,.section-index,.strip-title,.heading-note{display:none!important}
+.hero{min-height:590px;overflow:hidden}
+.hero-art.champions-arena{right:2%;width:48%;height:455px;top:48px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 75%,#16476a55,transparent 65%)}
+.arena-ring{position:absolute;border:1px solid #62cfff35;border-radius:50%;transform:rotate(-22deg)}
+.arena-ring-one{width:350px;height:350px;box-shadow:0 0 70px #34baff18,inset 0 0 45px #34baff12}
+.arena-ring-two{width:460px;height:245px;border-color:#a56ee044;transform:rotate(42deg)}
+.champions-emblem{width:250px;height:250px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#1a4964 0,#0b1725 65%);border:1px solid #74d8ff55;box-shadow:0 0 85px #36bfff35,inset 0 0 50px #3cbcff22;animation:championsEmblemPulse 3.4s ease-in-out infinite}
+.champions-ball{width:145px;height:145px;border:5px solid #d7e9f4;border-radius:50%;position:relative;overflow:hidden;background:linear-gradient(to bottom,#e94b56 0 47%,#101923 47% 54%,#e9f3f8 54%);box-shadow:0 0 35px #70d3ff44,0 12px 30px #0008;animation:championsBallTurn 8s ease-in-out infinite}
+.champions-ball:before{content:"";position:absolute;left:0;right:0;top:46%;height:10px;background:#111c27;border-top:2px solid #f0f7fc;border-bottom:2px solid #6f8798}
+.champions-ball span{position:absolute;z-index:2;left:50%;top:50%;width:39px;height:39px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff 0 35%,#b6d0df 38% 52%,#142433 56% 67%,#eaf7ff 70%);border:3px solid #101b26;box-shadow:0 0 20px #c9efff88}
+.arena-light{position:absolute;width:110px;height:270px;filter:blur(30px);opacity:.23;transform:rotate(28deg)}
+.arena-light-left{left:8%;background:#35baff}.arena-light-right{right:8%;background:#a55de8}
+.arena-caption{position:absolute;bottom:25px;display:grid;gap:3px;text-align:center;letter-spacing:4px;color:#789bb5;font-size:8px}
+.arena-caption b{font-size:11px;color:#c8eaff}.arena-caption strong{font:900 25px 'Barlow Condensed';letter-spacing:5px;color:#f3f8ff;text-shadow:0 0 20px #62cfff77}
+.arena-floor{position:absolute;bottom:0;width:82%;height:52px;border:1px solid #65cfff30;border-radius:50%;background:radial-gradient(ellipse,#2b789733,transparent 68%);transform:perspective(130px) rotateX(48deg)}
+@keyframes championsEmblemPulse{0%,100%{box-shadow:0 0 65px #36bfff25,inset 0 0 45px #3cbcff18}50%{box-shadow:0 0 105px #36bfff55,inset 0 0 65px #3cbcff35}}
+@keyframes championsBallTurn{0%,100%{transform:rotate(-7deg) scale(1)}50%{transform:rotate(7deg) scale(1.035)}}
+.hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:540px;align-items:stretch}
+.hero-action-card{position:relative;min-width:0;min-height:88px;padding:14px;background:linear-gradient(145deg,#142b3e,#0a1521);border:1px solid #31546d;border-radius:7px;color:#eaf7ff;display:flex;align-items:center;gap:12px;text-align:left;text-decoration:none;box-shadow:0 10px 28px #0004;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s,background .25s}
+.hero-action-card:hover{transform:translateY(-5px);border-color:#7cdbff;box-shadow:0 14px 35px #36bfff35;background:linear-gradient(145deg,#1b3d55,#0c1927)}
+.hero-action-card:active{transform:scale(.97)}
+.hero-action-card>span:nth-child(2){display:grid;gap:5px;min-width:0}
+.hero-action-card small{font-size:7px;letter-spacing:1.1px;color:#75c9ec}
+.hero-action-card b{font:800 15px 'Barlow Condensed';letter-spacing:.5px;color:#f2f8fc}
+.hero-action-card em{font-style:normal;font-size:8px;color:#8fa9bc;line-height:1.3}
+.action-card-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid #4c8eae;border-radius:8px;color:#83ddff;background:#15364c;box-shadow:inset 0 0 16px #4bbfff20}
+.action-card-arrow{margin-left:auto;flex:0 0 auto;color:#78d9ff}
+.dex-action-card{font:inherit;cursor:pointer}
+.format-strip{padding:18px 9%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border-bottom:1px solid #ffffff12;background:#0b111a}
+.format-choice{min-height:68px;display:flex;align-items:center;gap:14px;padding:13px 16px;text-align:left;color:#a9c0d3;background:linear-gradient(145deg,#111f2d,#0b141e);border:1px solid #2a4054;border-radius:6px;cursor:pointer;transition:all .22s;position:relative;overflow:hidden}
+.format-choice span{display:grid;gap:4px}.format-choice small{font-size:7px;letter-spacing:1.3px;color:#7894aa}.format-choice b{font:800 17px 'Barlow Condensed';letter-spacing:1.5px;color:#e7f4fc}
+.format-choice>svg{color:#78d9ff}.format-choice i{margin-left:auto;width:9px;height:9px;border-radius:50%;border:1px solid #65849b}
+.format-choice.selected{border-color:#6bd2ff;background:linear-gradient(130deg,#173b54,#102233);box-shadow:inset 0 0 22px #3ebcff20,0 0 18px #3ebcff18;animation:formatSelect .35s ease}
+.format-choice.selected i{background:#76ddff;border-color:#76ddff;box-shadow:0 0 12px #76ddff}
+.format-choice:hover{transform:translateY(-3px);border-color:#76d8ff}
+@keyframes formatSelect{50%{transform:scale(1.025);box-shadow:0 0 0 5px #70d3ff18}}
+.module-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.module-card,.module-card.featured{min-height:250px;padding:22px 19px;background:linear-gradient(145deg,#142638,#0a141f);border:1px solid #2d4b61;border-radius:7px;box-shadow:inset 0 1px #ffffff0a;transition:transform .25s,border-color .25s,box-shadow .25s}
+.module-card:hover,.module-card.featured:hover{transform:translateY(-7px);border-color:#77d9ff;box-shadow:0 18px 38px #0008,0 0 24px #39baff24}
+.module-card:focus-visible{outline:2px solid #8ce2ff;outline-offset:4px}
+.module-card .card-number{margin-bottom:30px;color:#83c9e9}
+.module-card>svg{width:31px;height:31px;padding:6px;box-sizing:content-box;border:1px solid #3e6f8b;border-radius:8px;background:#15364b;color:#8be0ff}
+.module-card h3{font-size:29px;line-height:.96;margin:17px 0 11px}
+.module-card p{font-size:10px;line-height:1.65;color:#9bb0c1}
+.card-arrow{width:32px;height:32px;display:grid;place-items:center;border:1px solid #3b6179;border-radius:50%;background:#132d40;color:#8de0ff;transition:transform .25s,background .25s}
+.module-card:hover .card-arrow{transform:translate(3px,-3px);background:#1d4963}
+.module-card::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 25%,#ffffff12 50%,transparent 75%);transform:translateX(-120%);transition:transform .7s;pointer-events:none}
+.module-card:hover::before{transform:translateX(120%)}
+.boot-screen{background:radial-gradient(circle at 50% 43%,#173e58 0,#091421 46%,#050910 100%);gap:13px}
+.boot-screen>b{font:900 24px 'Barlow Condensed';letter-spacing:5px;color:#effaff}
+.boot-screen>b em{font-style:normal;color:#74d7ff}
+.boot-screen>small{font-size:8px;letter-spacing:2px;color:#a3c8dd}
+.boot-pokeball{width:92px;height:92px;border:3px solid #e9f6ff;border-radius:50%;position:relative;overflow:hidden;background:linear-gradient(to bottom,#ed4d58 0 46%,#111b27 46% 54%,#f2f7fa 54%);box-shadow:0 0 30px #55caff77,0 0 90px #238ecb44;animation:bootBallSpin 1.5s cubic-bezier(.45,.05,.55,.95) infinite}
+.boot-pokeball:before{content:"";position:absolute;left:-4px;right:-4px;top:45%;height:8px;background:#101a24;border-top:2px solid #d9f3ff;border-bottom:2px solid #66869a}
+.boot-pokeball span{position:absolute;left:50%;top:50%;width:27px;height:27px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff 0 35%,#bdd5e4 38% 54%,#101b27 57% 68%,#f4fbff 70%);border:2px solid #101b27;z-index:2}
+@keyframes bootBallSpin{0%,100%{transform:rotate(-12deg) scale(.96)}50%{transform:rotate(12deg) scale(1.06)}}
+.boot-track{width:180px;height:3px;background:#1d3446;overflow:hidden;margin-top:9px;border-radius:5px}
+.boot-track span{display:block;width:30%;height:100%;background:linear-gradient(90deg,#3ca6db,#a2ecff);box-shadow:0 0 13px #70d3ff;animation:bootLoad 1.65s ease forwards}
+.boot-status{font-size:7px;letter-spacing:1.5px;color:#698ba5;margin-top:2px}
+@media(max-width:900px){.hero{min-height:560px}.hero-art.champions-arena{right:-3%;width:46%;opacity:.9}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.hero{min-height:0;padding-bottom:28px}.hero-copy{max-width:100%}.hero-kicker{margin-top:30px}.hero-art.champions-arena{position:relative;right:auto;top:auto;width:100%;height:270px;margin:10px auto 0;opacity:1}.champions-emblem{width:170px;height:170px}.champions-ball{width:100px;height:100px;border-width:4px}.champions-ball:before{height:8px}.champions-ball span{width:29px;height:29px}.arena-ring-one{width:230px;height:230px}.arena-ring-two{width:290px;height:170px}.arena-caption{bottom:7px}.arena-caption strong{font-size:19px}.hero-actions{grid-template-columns:1fr;max-width:none;gap:9px}.hero-action-card{min-height:76px}.format-strip{padding:13px 6%;gap:8px}.format-choice{min-height:64px;padding:10px;gap:9px}.format-choice b{font-size:15px}.format-choice small{font-size:6px}.module-grid{grid-template-columns:1fr 1fr;gap:9px}.module-card,.module-card.featured{min-height:218px;padding:15px 12px}.module-card .card-number{font-size:7px;letter-spacing:1px;margin-bottom:22px}.module-card h3{font-size:22px}.module-card p{font-size:9px}.card-arrow{width:27px;height:27px}}
+@media(prefers-reduced-motion:reduce){.champions-emblem,.champions-ball,.boot-pokeball{animation:none!important}}
