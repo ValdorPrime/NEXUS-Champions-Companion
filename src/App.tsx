@@ -204,7 +204,6 @@ function App() {
   const effectiveMoveType=selectedMove?.name.toLowerCase().includes('hidden power')?hiddenPowerType:selectedMove?.type||'Normal'
   const calcEffect=selectedMove&&selectedMove.category!=='Status'&&defender?effectiveness(effectiveMoveType,defender.types):1
   const calcStab=!!(attacker?.types.includes(effectiveMoveType))
-  const attackerBaseStats=getStats(calcAttacker)
   const defenderBaseStats=getStats(calcDefender)
   const defenderBaseHP=Number(defenderBaseStats?.hp)||100
   const defenderBaseDefense=Number(selectedMove?.category==='Special'?defenderBaseStats?.spd:defenderBaseStats?.def)||calcDefenseStat
