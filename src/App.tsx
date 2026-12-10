@@ -138,6 +138,12 @@ function App() {
     return ()=>window.clearTimeout(timer)
   },[])
   useEffect(()=>{
+    let scrollFrame=0
+    if(section!=='overview'){
+      scrollFrame=window.requestAnimationFrame(()=>{
+        document.querySelector('.workspace')?.scrollIntoView({behavior:'smooth',block:'start'})
+      })
+    }
     const nodes=Array.from(document.querySelectorAll<HTMLElement>('.reveal'))
     const pieces=Array.from(document.querySelectorAll<HTMLElement>('.puzzle-piece'))
     if(!('IntersectionObserver' in window)){
@@ -157,7 +163,7 @@ function App() {
     },{threshold:0.08,rootMargin:'0px 0px -12px 0px'})
     nodes.forEach(node=>revealObserver.observe(node))
     pieces.forEach(node=>pieceObserver.observe(node))
-    return ()=>{revealObserver.disconnect();pieceObserver.disconnect()}
+    return ()=>{window.cancelAnimationFrame(scrollFrame);revealObserver.disconnect();pieceObserver.disconnect()}
   },[section])
   const allPokemon=useMemo(()=>{
     const base=data?.roster||[]
