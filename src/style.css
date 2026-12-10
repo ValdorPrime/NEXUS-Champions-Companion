@@ -784,3 +784,33 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 @media(prefers-reduced-motion:reduce){
   .hero .three-pokeball{filter:none}
 }
+
+/* Mobile fallback when the browser cannot create a WebGL context */
+.hero .three-pokeball.webgl-fallback{
+  display:grid!important;
+  place-items:center!important;
+  background:transparent!important;
+}
+.hero .three-pokeball.webgl-fallback::before{
+  content:""!important;
+  position:absolute!important;
+  width:76%!important;
+  aspect-ratio:1!important;
+  border-radius:50%!important;
+  border:9px solid #cbd2dc!important;
+  background:linear-gradient(to bottom,#f7f8fa 0 45%,#10141c 46% 54%,#080b11 55% 100%)!important;
+  box-shadow:inset -22px -22px 30px #0009,inset 15px 12px 25px #fff9,0 28px 45px #000c,0 0 30px #dce6f044!important;
+}
+.hero .three-pokeball.webgl-fallback::after{
+  content:""!important;
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  width:22%!important;
+  aspect-ratio:1!important;
+  transform:translate(-50%,-50%)!important;
+  border-radius:50%!important;
+  border:8px solid #171c25!important;
+  background:radial-gradient(circle at 32% 25%,#fff,#aeb7c2 55%,#343b46 78%)!important;
+  box-shadow:0 0 0 6px #e7eaf0,0 0 20px #fff8!important;
+}
