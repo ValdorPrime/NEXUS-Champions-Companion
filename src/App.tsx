@@ -17,6 +17,7 @@ type GameData = { roster: PokemonEntry[]; stats: StatEntry[]; moves: MoveEntry[]
 const statKeys: StatKey[] = ['hp','atk','def','spa','spd','spe']
 const statLabels: Record<StatKey,string> = { hp:'PS', atk:'Ataque', def:'Defensa', spa:'At. Esp.', spd:'Def. Esp.', spe:'Velocidad' }
 const zeroSP = (): StatPoints => ({ hp:0, atk:0, def:0, spa:0, spd:0, spe:0 })
+const normalizeSP = (raw?: Partial<StatPoints>): StatPoints => { const result=zeroSP(); let remaining=66; statKeys.forEach(k=>{const value=Math.max(0,Number(raw?.[k])||0);result[k]=Math.min(32,remaining,value);remaining-=result[k]});return result }
 const emptySlot = (): Slot => ({ species:'', nickname:'', item:'', ability:'', alignment:'', moves:['','','',''], sp:zeroSP() })
 const normalizeSlot = (slot: Partial<Slot> = {}): Slot => ({
   species: typeof slot.species === 'string' ? slot.species : '',
@@ -25,7 +26,7 @@ const normalizeSlot = (slot: Partial<Slot> = {}): Slot => ({
   ability: typeof slot.ability === 'string' ? slot.ability : '',
   alignment: typeof slot.alignment === 'string' ? slot.alignment : (typeof (slot as any).nature === 'string' ? (slot as any).nature : ''),
   moves: Array.from({length:4},(_,i)=>typeof slot.moves?.[i] === 'string' ? slot.moves[i] : ''),
-  sp: Object.fromEntries(statKeys.map(k=>[k,Math.max(0,Math.min(32,Number(slot.sp?.[k])||0))])) as StatPoints
+  sp: normalizeSP(slot.sp)
 })
 const rosterAdditionsMD = ['Grumpig','Flygon','Zangoose','Seviper','Kecleon','Regirock','Regice','Registeel','Latias','Mega Latias','Latios','Mega Latios','Porygon-Z','Heatran','Mega Heatran','Regigigas','Cryogonal','Cobalion','Terrakion','Virizion','Greninja (Battle Bond)','Regieleki','Regidrago','Grafaiai','Flamigo','Dondozo','Tatsugiri','Mega Tatsugiri']
 const nav: { id: Section; label: string; icon: typeof Compass }[] = [
@@ -167,8 +168,8 @@ function App() {
   const defender=getPokemon(calcDefender)
   const attackerMoves=getLearnedMoves(calcAttacker).filter(name=>data?.moves.some(m=>m.name===name))
   const selectedMove=data?.moves.find(m=>m.name===calcMove)
-  const moveEffect=selectedMove&&defender?effectiveness(selectedMove.type,defender.types):1
-  const stab=!!(selectedMove&&attacker?.types.includes(selectedMove.type))
+  const moveEffect=selectedMove&&selectedMove.category!=='Status'&&defender?effectiveness(selectedMove.type,defender.types):1
+  const stab=!!(selectedMove&&selectedMove.category!=='Status'&&attacker?.types.includes(selectedMove.type))
   const typeIndex=selectedMove?Math.round(selectedMove.power*moveEffect*(stab?1.5:1)):0
   const addPokemon=(name:string)=>{
     setSlots(old=>{const i=old.findIndex(s=>!s.species);if(i<0){setNotice('Tu equipo ya tiene seis Pokémon.');return old}return old.map((s,j)=>j===i?{...s,species:name}:s)})
@@ -231,7 +232,7 @@ function App() {
           <div className="dex-search"><Search size={17}/><input value={dexQuery} onChange={e=>setDexQuery(e.target.value)} placeholder="Buscar Pokémon o número..." aria-label="Buscar Pokémon"/>{dexQuery&&<button onClick={()=>setDexQuery('')} aria-label="Limpiar búsqueda"><X size={15}/></button>}</div>
           <div className="dex-filters"><select value={dexType} onChange={e=>setDexType(e.target.value)}><option>Todos</option>{types.map(t=><option key={t}>{t}</option>)}</select><span>{dataStatus==='ready'?'DATOS CARGADOS':'DATOS '+(dataStatus==='loading'?'CARGANDO':'NO DISPONIBLES')}</span></div>
           {dataStatus==='error'&&<div className="validation-warning">{dataError}. El constructor local sigue disponible, pero no se cargarán las sugerencias.</div>}
-          <div className="dex-grid">{dexResults.map((pokemon,i)=>{const stats=getStats(pokemon.name);return <article className="dex-card" key={pokemon.name}><span className="dex-number">{pokemon.dexNumber?'#'+String(pokemon.dexNumber).padStart(3,'0'):'M-D / REF.'} · {pokemon.form}</span><div className="dex-orb"><CircleDot size={25}/></div><h4>{pokemon.name}</h4><div className="type-pills">{pokemon.types.length?pokemon.types.map(t=><span key={t}>{t}</span>):<span>TIPOS PENDIENTES</span>}</div><div className="dex-abilities">{Object.values(pokemon.abilities||{}).slice(0,3).map(ability=><span key={ability}>{ability}</span>)}</div>{stats&&<div className="dex-stats"><span>HP <b>{stats.hp}</b></span><span>ATQ <b>{stats.atk}</b></span><span>DEF <b>{stats.def}</b></span><span>SPA <b>{stats.spa}</b></span><span>SPD <b>{stats.spd}</b></span><span>VEL <b>{stats.spe}</b></span></div>}<button onClick={()=>addPokemon(pokemon.name)}>AÑADIR AL EQUIPO <Plus size={13}/></button></article>})}</div>
+          <div className="dex-grid">{dexResults.map(pokemon=>{const stats=getStats(pokemon.name);return <article className="dex-card" key={pokemon.name}><span className="dex-number">{pokemon.dexNumber?'#'+String(pokemon.dexNumber).padStart(3,'0'):'M-D / REF.'} · {pokemon.form}</span><div className="dex-orb"><CircleDot size={25}/></div><h4>{pokemon.name}</h4><div className="type-pills">{pokemon.types.length?pokemon.types.map(t=><span key={t}>{t}</span>):<span>TIPOS PENDIENTES</span>}</div><div className="dex-abilities">{Object.values(pokemon.abilities||{}).slice(0,3).map(ability=><span key={ability}>{ability}</span>)}</div>{stats&&<div className="dex-stats"><span>HP <b>{stats.hp}</b></span><span>ATQ <b>{stats.atk}</b></span><span>DEF <b>{stats.def}</b></span><span>SPA <b>{stats.spa}</b></span><span>SPD <b>{stats.spd}</b></span><span>VEL <b>{stats.spe}</b></span></div>}<button onClick={()=>addPokemon(pokemon.name)}>AÑADIR AL EQUIPO <Plus size={13}/></button></article>})}</div>
           {dexResults.length===0&&<div className="empty-state"><Search size={25}/><h3>SIN RESULTADOS</h3><p>No encontramos coincidencias.</p></div>}
           <p className="data-note">Base comunitaria Pokémon Champions Data v1.1.0 (16/04/2026), más una lista manual parcial M-D. Atribución: otterlyclueless/pokemon-champions-data, licencia CC BY 4.0. Hay formas, estadísticas y cambios posteriores pendientes de actualización.</p>
         </div>}
@@ -241,9 +242,9 @@ function App() {
           {dataStatus==='loading'&&<p className="notice">Cargando movimientos y datos de combate…</p>}
           {dataStatus==='error'&&<div className="validation-warning">No se pudo cargar la base de datos. Comprueba la conexión e inténtalo más tarde.</div>}
           <div className="calc-grid"><label>ATACANTE<select value={calcAttacker} onChange={e=>{setCalcAttacker(e.target.value);const moves=getLearnedMoves(e.target.value).filter(n=>data?.moves.some(m=>m.name===n));if(moves.length)setCalcMove(moves[0])}}>{allPokemon.map(p=><option key={p.name}>{p.name}</option>)}</select></label><label>OBJETIVO<select value={calcDefender} onChange={e=>setCalcDefender(e.target.value)}>{allPokemon.map(p=><option key={p.name}>{p.name}</option>)}</select></label><label className="calc-move">MOVIMIENTO<select value={calcMove} onChange={e=>setCalcMove(e.target.value)}>{attackerMoves.length?attackerMoves.map(n=><option key={n}>{n}</option>):<option value="">Sin movimientos cargados para esta especie</option>}</select></label></div>
-          <div className="calc-result"><div className="calc-versus"><span>{calcAttacker}</span><b>VS</b><span>{calcDefender}</span></div><div className="calc-result-grid"><div><small>TIPO DEL MOVIMIENTO</small><strong>{selectedMove?.type||'—'}</strong></div><div><small>POTENCIA BASE</small><strong>{selectedMove?.power||'—'}</strong></div><div><small>EFECTIVIDAD</small><strong className={moveEffect>=2?'super-effective':moveEffect===0?'immune':'normal-effective'}>{moveEffect===0?'SIN EFECTO':moveEffect+'×'}</strong></div><div><small>STAB</small><strong>{stab?'SÍ · 1.5×':'NO'}</strong></div></div><div className="type-index"><span>ÍNDICE DE POTENCIA POR TIPO</span><b>{typeIndex}</b><small>Potencia × efectividad × STAB. No es daño real ni incluye estadísticas, SP, objetos o habilidades.</small></div></div>
+          <div className="calc-result"><div className="calc-versus"><span>{calcAttacker}</span><b>VS</b><span>{calcDefender}</span></div><div className="calc-result-grid"><div><small>TIPO DEL MOVIMIENTO</small><strong>{selectedMove?.type||'—'}</strong></div><div><small>POTENCIA BASE</small><strong>{selectedMove?.power||'—'}</strong></div><div><small>EFECTIVIDAD</small><strong className={moveEffect>=2?'super-effective':moveEffect===0?'immune':'normal-effective'}>{selectedMove?.category==='Status'?'NO APLICA':moveEffect===0?'SIN EFECTO':moveEffect+'×'}</strong></div><div><small>STAB</small><strong>{stab?'SÍ · 1.5×':'NO'}</strong></div></div><div className="type-index"><span>ÍNDICE DE POTENCIA POR TIPO</span><b>{typeIndex}</b><small>Potencia × efectividad × STAB. No es daño real ni incluye estadísticas, SP, objetos o habilidades.</small></div></div>
           {selectedMove&&<p className="notice">{selectedMove.category} · Precisión {selectedMove.accuracy===null?'—':selectedMove.accuracy+'%'} · PP {selectedMove.pp}. {selectedMove.description||''}</p>}
-          <div className="type-chart-mini"><h3>TABLA DE TIPOS</h3><p>Selecciona un tipo de ataque para revisar su efectividad contra los 18 tipos.</p><div className="type-grid">{types.map(t=><div key={t}><b>{t}</b><span>{effectiveness(t,defender?.types||[])+'×'}</span></div>)}</div></div>
+          <div className="type-chart-mini"><h3>TABLA DE TIPOS</h3><p>Efectividad de cada tipo de ataque contra los tipos del objetivo seleccionado.</p><div className="type-grid">{types.map(t=><div key={t}><b>{t}</b><span>{effectiveness(t,defender?.types||[])+'×'}</span></div>)}</div></div>
         </div>}
 
         {section==='regulations'&&<div className="regulation-panel">
