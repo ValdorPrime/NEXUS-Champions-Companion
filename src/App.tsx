@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Activity, ArrowUpRight, CircleDot, Compass, Cpu, Layers3, Menu, Plus, Search, Shield, Swords, Target, Trash2, Download, Save, X, Zap, Database, AlertTriangle, CheckCircle2, RefreshCw } from 'lucide-react'
+import { Activity, ArrowUpRight, CircleDot, Compass, Cpu, Layers3, Menu, Plus, Search, Shield, Swords, Target, Trash2, Download, Save, X, Database, AlertTriangle, CheckCircle2, RefreshCw } from 'lucide-react'
 import './style.css'
 
 type Section = 'overview' | 'builder' | 'pokedex' | 'calculator' | 'regulations'
