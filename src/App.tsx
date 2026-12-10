@@ -228,9 +228,20 @@ function App() {
         <div className="hero-copy"><div className="eyebrow"><span/> COMPETITIVE INTELLIGENCE PLATFORM <span className="eyebrow-line"/></div>
           <p className="hero-kicker">TU SIGUIENTE VICTORIA COMIENZA AQUÍ</p><h1>BUILD YOUR<br/><em>LEGACY.</em></h1>
           <p className="hero-description">Construye equipos para Pokémon Champions, estudia coberturas y prepara cada regulación.</p>
-          <div className="hero-actions"><button className="primary-btn hero-action-card" onClick={()=>setSection('builder')}><span className="action-card-icon"><Layers3 size={22}/></span><span><small>01 / TEAM CONSTRUCTION</small><b>CREAR EQUIPO</b><em>Diseña tu alineación</em></span><ArrowUpRight className="action-card-arrow" size={19}/></button><button className="text-btn hero-action-card dex-action-card" onClick={()=>setSection('pokedex')}><span className="action-card-icon"><CircleDot size={22}/></span><span><small>02 / CHAMPIONS DEX</small><b>EXPLORAR POKÉDEX</b><em>Descubre Pokémon y formas</em></span><ArrowUpRight className="action-card-arrow" size={19}/></button></div>
+          </div>
+        <div className="hero-art champions-arena pokeball-stage" aria-label="Poké Ball holográfica de Pokémon Champions">
+          <div className="energy-line energy-line-a"/><div className="energy-line energy-line-b"/><div className="energy-line energy-line-c"/>
+          <div className="arena-ring arena-ring-one"/><div className="arena-ring arena-ring-two"/><div className="arena-ring arena-ring-three"/>
+          <div className="ball-shadow"/>
+          <div className="champions-emblem"><div className="champions-ball"><span/></div></div>
+          <div className="ball-glint"/>
+          <div className="arena-caption"><b>POKÉMON</b><strong>CHAMPIONS</strong><span>COMPETITIVE BATTLE ARENA</span></div>
+          <div className="arena-floor"/>
+          <div className="hero-actions orbit-actions">
+            <button className="hero-action-card" onClick={()=>setSection('builder')}><span className="action-card-icon"><Layers3 size={22}/></span><span><small>01 / TEAM CONSTRUCTION</small><b>CREAR EQUIPO</b><em>Diseña tu alineación</em></span><ArrowUpRight className="action-card-arrow" size={19}/></button>
+            <button className="hero-action-card dex-action-card" onClick={()=>setSection('pokedex')}><span className="action-card-icon"><CircleDot size={22}/></span><span><small>02 / CHAMPIONS DEX</small><b>EXPLORAR POKÉDEX</b><em>Descubre Pokémon y formas</em></span><ArrowUpRight className="action-card-arrow" size={19}/></button>
+          </div>
         </div>
-        <div className="hero-art champions-arena" aria-label="Emblema de batalla de Pokémon Champions"><div className="arena-ring arena-ring-one"/><div className="arena-ring arena-ring-two"/><div className="champions-emblem"><div className="champions-ball"><span/></div></div><div className="arena-light arena-light-left"/><div className="arena-light arena-light-right"/><div className="arena-caption"><b>POKÉMON</b><strong>CHAMPIONS</strong><span>COMPETITIVE BATTLE ARENA</span></div><div className="arena-floor"/></div>
       </section>
       <section className="format-strip reveal"><button className={format==='Singles'?'format-choice selected':'format-choice'} onClick={()=>setFormat('Singles')}><Swords size={20}/><span><small>FORMATO DE COMBATE</small><b>SINGLES</b></span><i/></button><button className={format==='Doubles'?'format-choice selected':'format-choice'} onClick={()=>setFormat('Doubles')}><Target size={20}/><span><small>FORMATO DE COMBATE</small><b>DOUBLES</b></span><i/></button></section>
 
