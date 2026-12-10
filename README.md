@@ -1,38 +1,36 @@
 # NEXUS — Champions Companion
 
-A mobile-first competitive companion for Pokémon Champions, focused on Singles and Doubles team building.
+Companion web no oficial para Pokémon Champions, con enfoque en construcción de equipos, Singles y Doubles.
 
-## Product principles
-- Only include Pokémon, moves, abilities, and items verified for Pokémon Champions.
-- Keep game availability separate from regulation eligibility.
-- Treat official announcements and in-game information as the source of truth.
-- Preserve saved teams when regulations change; show validation status rather than silently deleting content.
-- Never label sample or unverified data as official.
+## Versión 0.4.0
 
-## Planned modules
-- Cinematic dashboard
-- Singles / Doubles team builder
-- Champions-only Pokédex
-- Moves, abilities, and held-item reference
-- Damage calculator
-- Team matchup and coverage analysis
-- Regulation history and eligibility validation
-- Local team storage and import/export
+### Funciones disponibles
+- Dashboard responsive con navegación por módulos.
+- Team Builder de seis espacios.
+- Guardar, cargar, eliminar, importar y exportar equipos en JSON mediante almacenamiento local.
+- Campos de especie, apodo, objeto, habilidad, alineación, cuatro movimientos y distribución de puntos SP.
+- Distribución SP con máximo de 66 puntos totales y 32 por atributo.
+- Sugerencias de habilidades y movimientos a partir de los datos comunitarios cargados.
+- Pokédex de referencia con búsqueda por nombre, número y tipo; muestra tipos, habilidades y estadísticas base cuando existen en el snapshot.
+- Análisis defensivo por tipos para detectar debilidades compartidas.
+- Calculadora de efectividad de tipos, STAB e índice orientativo de potencia.
+- Panel de regulación M-D con fechas, temporizadores y enlace a la noticia oficial.
 
-## Data policy
-Regulation updates must be versioned and traceable to sources. Each data record should carry provenance and a last-verified date. If official information is unavailable, the UI must mark the field as unverified.
+## Datos y limitaciones importantes
 
-## Current implementation (0.2.0)
-- Responsive React + TypeScript interface.
-- Singles / Doubles format selector.
-- Six editable team slots with species, nickname, held item, ability, nature, and four move fields.
-- Local team save/load/delete using browser storage.
-- JSON team export.
-- Basic duplicate species and held-item warnings.
-- Initial M-D additions list is provided as suggestions only; it is not the full legal roster.
-- GitHub Actions production-build workflow.
+La aplicación carga archivos JSON públicos de `otterlyclueless/pokemon-champions-data`. Su README identifica el snapshot como versión 1.1.0, actualizado el 16 de abril de 2026, con 258 entradas de Pokémon, 900 movimientos de los cuales 494 aparecen marcados como disponibles en Champions, 191 habilidades, 583 objetos y 258 learnsets.
 
-## Development
-Install dependencies with `npm install`, then run `npm run dev`. Run `npm run build` to type-check and create a production build.
+**Este snapshot no está actualizado a la regulación M-D de diciembre de 2026 y no representa el roster completo actual.** Se añadieron manualmente algunas incorporaciones M-D como referencias, pero no tienen necesariamente tipos, estadísticas, habilidades o learnsets cargados. Los objetos del archivo son sugerencias de referencia, no una lista de objetos legales confirmada para M-D.
 
-Pokémon and Pokémon Champions are trademarks of their respective owners. This is an unofficial fan-made companion and is not affiliated with or endorsed by Nintendo, The Pokémon Company, or GAME FREAK.
+La calculadora actual calcula efectividad de tipos, STAB e índice de potencia; no calcula PS de daño reales. El análisis de equipo solo contempla tipos defensivos y no simula habilidades, objetos, clima ni efectos de combate. La distribución SP respeta los límites conocidos (66 totales y 32 por atributo), pero no estima estadísticas finales. Las alineaciones se dejan como campo editable porque su correspondencia exacta debe verificarse en el juego.
+
+La legalidad de Pokémon, movimientos y objetos debe contrastarse con el juego y las reglas oficiales vigentes. No se eliminan equipos guardados al cambiar de regulación.
+
+## Fuentes y atribución
+- Datos comunitarios: [otterlyclueless/pokemon-champions-data](https://github.com/otterlyclueless/pokemon-champions-data), licencia CC BY 4.0. El proyecto debe conservar esta atribución.
+- Reglamento M-D oficial: [Pokémon Champions News](https://champions-news.pokemon-home.com/en/page/878.html).
+
+Pokémon y Pokémon Champions son marcas de sus respectivos titulares. NEXUS es un proyecto de fans no oficial y no está afiliado ni respaldado por Nintendo, The Pokémon Company o GAME FREAK.
+
+## Desarrollo
+Instala dependencias con `npm install`, inicia el servidor con `npm run dev` y ejecuta `npm run build` para comprobar tipos y generar la versión de producción.
