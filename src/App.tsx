@@ -98,7 +98,7 @@ function App() {
       <div className="moves-editor"><span className="muted-label">MOVIMIENTOS</span>{slots[editing].moves.map((move,j)=><input key={j} value={move} onChange={e => updateSlot(editing,{moves:slots[editing].moves.map((m,k)=>k===j?e.target.value:m)})} placeholder={'Movimiento '+(j+1)}/>)}</div>
       <div className="editor-actions"><button className="primary-btn" onClick={() => setEditing(null)}>LISTO</button><button className="outline-btn" onClick={() => { updateSlot(editing,emptySlot()); setEditing(null) }}>QUITAR POKÉMON</button></div>
     </section></div>}
-    <footer><span className="footer-brand">NEXUS<span> / </span>CHAMPIONS COMPANION</span><span>UNOFFICIAL FAN PROJECT · NOT AFFILIATED WITH THE POKÉMON COMPANY</span><span>BUILD 0.2.0 <Cpu size={13}/></span></footer>
+    <footer><span className="footer-brand">NEXUS<span> / </span>CHAMPIONS COMPANION</span><span>UNOFFICIAL FAN PROJECT · NOT AFFILIATED WITH THE POKÉMON COMPANY</span><span>BUILD 0.3.0 <Cpu size={13}/></span></footer>
   </div>
 }
 export default App
