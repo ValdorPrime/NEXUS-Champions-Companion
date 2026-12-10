@@ -175,7 +175,6 @@ function App() {
     setSection('builder');setNotice('Pokémon añadido al primer espacio disponible.')
   }
   const currentSlot=editing===null?null:slots[editing]
-  const currentPokemon=currentSlot?getPokemon(currentSlot.species):undefined
   const currentMoves=currentSlot?getLearnedMoves(currentSlot.species).filter(name=>data?.moves.some(m=>m.name===name)):[]
   const currentAbilities=currentSlot?getAllowedAbilities(currentSlot.species):[]
 
