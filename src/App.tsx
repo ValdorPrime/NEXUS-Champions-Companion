@@ -197,7 +197,16 @@ function App() {
   const attackerMoves=getLearnedMoves(calcAttacker).filter(name=>data?.moves.some(m=>m.name===name))
   const selectedMove=data?.moves.find(m=>m.name===calcMove)
   const effectiveMoveType=selectedMove?.name.toLowerCase().includes('hidden power')?hiddenPowerType:selectedMove?.type||'Normal'
-  const calcEffect=selectedMove&&selectedMove.category!=='Status'&&defender?effectiveness(effectiveMoveType,defender.types):1\n  const calcStab=!!(attacker?.types.includes(effectiveMoveType))\n  const attackStat=Math.max(1,calcAttackStat+Math.floor(calcAttackIV/31*8))\n  const defenseStat=Math.max(1,calcDefenseStat+Math.floor(calcDefenseIV/31*8))\n  const weatherBoost=(calcWeather==='sun'&&effectiveMoveType==='Fire')||(calcWeather==='rain'&&effectiveMoveType==='Water')?1.5:(calcWeather==='sun'&&effectiveMoveType==='Water')||(calcWeather==='rain'&&effectiveMoveType==='Fire')?0.5:1\n  const terrainBoost=calcTerrain===effectiveMoveType?1.3:1\n  const burnPenalty=(calcBurn||calcStatus==='burn')&&selectedMove?.category==='Physical'?0.5:1\n  const estimatedDamage=selectedMove&&selectedMove.power>0?Math.max(1,Math.floor(((((2*calcLevel/5+2)*selectedMove.power*attackStat/defenseStat)/50)+2)*(calcStab?1.5:1)*calcEffect*calcItemBoost*weatherBoost*terrainBoost*burnPenalty)):0\n  const estimatedRemaining=Math.max(0,100-Math.min(100,estimatedDamage*calcHpPercent/100))\n  const addPokemon=(name:string)=>{
+  const calcEffect=selectedMove&&selectedMove.category!=='Status'&&defender?effectiveness(effectiveMoveType,defender.types):1
+  const calcStab=!!(attacker?.types.includes(effectiveMoveType))
+  const attackStat=Math.max(1,calcAttackStat+Math.floor(calcAttackIV/31*8))
+  const defenseStat=Math.max(1,calcDefenseStat+Math.floor(calcDefenseIV/31*8))
+  const weatherBoost=(calcWeather==='sun'&&effectiveMoveType==='Fire')||(calcWeather==='rain'&&effectiveMoveType==='Water')?1.5:(calcWeather==='sun'&&effectiveMoveType==='Water')||(calcWeather==='rain'&&effectiveMoveType==='Fire')?0.5:1
+  const terrainBoost=calcTerrain===effectiveMoveType?1.3:1
+  const burnPenalty=(calcBurn||calcStatus==='burn')&&selectedMove?.category==='Physical'?0.5:1
+  const estimatedDamage=selectedMove&&selectedMove.power>0?Math.max(1,Math.floor(((((2*calcLevel/5+2)*selectedMove.power*attackStat/defenseStat)/50)+2)*(calcStab?1.5:1)*calcEffect*calcItemBoost*weatherBoost*terrainBoost*burnPenalty)):0
+  const estimatedRemaining=Math.max(0,100-Math.min(100,estimatedDamage*calcHpPercent/100))
+  const addPokemon=(name:string)=>{
     setSlots(old=>{const i=old.findIndex(s=>!s.species);if(i<0){setNotice('Tu equipo ya tiene seis Pokémon.');return old}return old.map((s,j)=>j===i?{...s,species:name}:s)})
     setSection('builder');setNotice('Pokémon añadido al primer espacio disponible.')
   }
