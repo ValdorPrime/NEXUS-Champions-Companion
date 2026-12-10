@@ -89,6 +89,11 @@ function App() {
   const [calcDefenseStat,setCalcDefenseStat]=useState(120)
   const [calcAttackIV,setCalcAttackIV]=useState(31)
   const [calcDefenseIV,setCalcDefenseIV]=useState(31)
+  const [calcDefenderLevel,setCalcDefenderLevel]=useState(50)
+  const [calcDefenderHpIV,setCalcDefenderHpIV]=useState(31)
+  const [calcDefenderHpEV,setCalcDefenderHpEV]=useState(0)
+  const [calcDefenderDefenseEV,setCalcDefenderDefenseEV]=useState(0)
+  const [calcAttackEV,setCalcAttackEV]=useState(0)
   const [calcHpPercent,setCalcHpPercent]=useState(100)
   const [calcItemBoost,setCalcItemBoost]=useState(1)
   const [calcWeather,setCalcWeather]=useState('none')
@@ -199,13 +204,25 @@ function App() {
   const effectiveMoveType=selectedMove?.name.toLowerCase().includes('hidden power')?hiddenPowerType:selectedMove?.type||'Normal'
   const calcEffect=selectedMove&&selectedMove.category!=='Status'&&defender?effectiveness(effectiveMoveType,defender.types):1
   const calcStab=!!(attacker?.types.includes(effectiveMoveType))
-  const attackStat=Math.max(1,calcAttackStat+Math.floor(calcAttackIV/31*8))
-  const defenseStat=Math.max(1,calcDefenseStat+Math.floor(calcDefenseIV/31*8))
+  const attackerBaseStats=getStats(calcAttacker)
+  const defenderBaseStats=getStats(calcDefender)
+  const defenderBaseHP=Number(defenderBaseStats?.hp)||100
+  const defenderBaseDefense=Number(selectedMove?.category==='Special'?defenderBaseStats?.spd:defenderBaseStats?.def)||calcDefenseStat
+  const defenderMaxHP=Math.max(1,Math.floor(((2*defenderBaseHP+calcDefenderHpIV+Math.floor(calcDefenderHpEV/4))*calcDefenderLevel)/100)+calcDefenderLevel+10)
+  const defenderDefenseStat=Math.max(1,Math.floor(((2*defenderBaseDefense+calcDefenseIV+Math.floor(calcDefenderDefenseEV/4))*calcDefenderLevel)/100)+5)
+  const attackStat=Math.max(1,calcAttackStat+Math.floor(calcAttackIV/31*8)+Math.floor(calcAttackEV/4))
+  const defenseStat=defenderDefenseStat||Math.max(1,calcDefenseStat)
+  const currentTargetHP=Math.max(0,Math.min(defenderMaxHP,Math.round(defenderMaxHP*calcHpPercent/100)))
   const weatherBoost=(calcWeather==='sun'&&effectiveMoveType==='Fire')||(calcWeather==='rain'&&effectiveMoveType==='Water')?1.5:(calcWeather==='sun'&&effectiveMoveType==='Water')||(calcWeather==='rain'&&effectiveMoveType==='Fire')?0.5:1
   const terrainBoost=calcTerrain===effectiveMoveType?1.3:1
   const burnPenalty=(calcBurn||calcStatus==='burn')&&selectedMove?.category==='Physical'?0.5:1
-  const estimatedDamage=selectedMove&&selectedMove.power>0?Math.max(1,Math.floor(((((2*calcLevel/5+2)*selectedMove.power*attackStat/defenseStat)/50)+2)*(calcStab?1.5:1)*calcEffect*calcItemBoost*weatherBoost*terrainBoost*burnPenalty)):0
-  const estimatedRemaining=Math.max(0,100-Math.min(100,estimatedDamage*calcHpPercent/100))
+  const baseDamage=selectedMove&&selectedMove.power>0?Math.floor((Math.floor((2*calcLevel/5+2)*selectedMove.power*attackStat/defenseStat)/50)+2):0
+  const damageModifier=(calcStab?1.5:1)*calcEffect*calcItemBoost*weatherBoost*terrainBoost*burnPenalty
+  const estimatedDamage=baseDamage>0?Math.max(1,Math.floor(baseDamage*damageModifier)):0
+  const damageMin=estimatedDamage?Math.max(1,Math.floor(estimatedDamage*0.85)):0
+  const damageMax=estimatedDamage
+  const remainingHP=Math.max(0,currentTargetHP-estimatedDamage)
+  const estimatedRemaining=Math.round(remainingHP/defenderMaxHP*100)
   const addPokemon=(name:string)=>{
     setSlots(old=>{const i=old.findIndex(s=>!s.species);if(i<0){setNotice('Tu equipo ya tiene seis Pokémon.');return old}return old.map((s,j)=>j===i?{...s,species:name}:s)})
     setSection('builder');setNotice('Pokémon añadido al primer espacio disponible.')
@@ -283,7 +300,7 @@ function App() {
         </div>}
 
         {section==='calculator'&&<div className="calculator-panel">
-          <div className="calc-intro"><span className="muted-label">BATTLE LAB / TYPE MATCHUP</span><h3>CALCULADORA <em>DE EFECTIVIDAD</em></h3><p>Compara un movimiento con los tipos del objetivo. Esta primera versión calcula efectividad y un índice orientativo de potencia; no predice PS restantes.</p></div>
+          <div className="calc-intro"><span className="muted-label">BATTLE LAB / TYPE MATCHUP</span><h3>CALCULADORA <em>DE EFECTIVIDAD</em></h3><p>Configura atacante y objetivo: nivel, estadísticas, IV, EV y PS actuales. Obtén un rango orientativo de daño y los PS que quedarían.</p></div>
           {dataStatus==='loading'&&<p className="notice">Cargando movimientos y datos de combate…</p>}
           {dataStatus==='error'&&<div className="validation-warning">No se pudo cargar la base de datos. Comprueba la conexión e inténtalo más tarde.</div>}
           <div className="calc-grid">
@@ -299,7 +316,13 @@ function App() {
               <label>ATAQUE / AT. ESP.<input type="number" min="1" value={calcAttackStat} onChange={e=>setCalcAttackStat(Math.max(1,Number(e.target.value)||1))}/></label>
               <label>DEFENSA / DEF. ESP.<input type="number" min="1" value={calcDefenseStat} onChange={e=>setCalcDefenseStat(Math.max(1,Number(e.target.value)||1))}/></label>
               <label>IV ATACANTE (CLÁSICO)<input type="number" min="0" max="31" value={calcAttackIV} onChange={e=>setCalcAttackIV(Math.max(0,Math.min(31,Number(e.target.value)||0)))}/></label>
-              <label>IV DEFENSOR (CLÁSICO)<input type="number" min="0" max="31" value={calcDefenseIV} onChange={e=>setCalcDefenseIV(Math.max(0,Math.min(31,Number(e.target.value)||0)))}/></label>
+              <label>IV ATACANTE<input type="number" min="0" max="31" value={calcAttackIV} onChange={e=>setCalcAttackIV(Math.max(0,Math.min(31,Number(e.target.value)||0)))}/></label>
+              <label>EV ATACANTE<input type="number" min="0" max="252" step="4" value={calcAttackEV} onChange={e=>setCalcAttackEV(Math.max(0,Math.min(252,Number(e.target.value)||0)))}/></label>
+              <label>NIVEL DEL OBJETIVO<input type="number" min="1" max="100" value={calcDefenderLevel} onChange={e=>setCalcDefenderLevel(Math.max(1,Math.min(100,Number(e.target.value)||1)))}/></label>
+              <label>IV PS DEL OBJETIVO<input type="number" min="0" max="31" value={calcDefenderHpIV} onChange={e=>setCalcDefenderHpIV(Math.max(0,Math.min(31,Number(e.target.value)||0)))}/></label>
+              <label>EV PS DEL OBJETIVO<input type="number" min="0" max="252" step="4" value={calcDefenderHpEV} onChange={e=>setCalcDefenderHpEV(Math.max(0,Math.min(252,Number(e.target.value)||0)))}/></label>
+              <label>IV DEFENSA DEL OBJETIVO<input type="number" min="0" max="31" value={calcDefenseIV} onChange={e=>setCalcDefenseIV(Math.max(0,Math.min(31,Number(e.target.value)||0)))}/></label>
+              <label>EV DEFENSA DEL OBJETIVO<input type="number" min="0" max="252" step="4" value={calcDefenderDefenseEV} onChange={e=>setCalcDefenderDefenseEV(Math.max(0,Math.min(252,Number(e.target.value)||0)))}/></label>
               <label>PS ACTUALES DEL OBJETIVO · %<input type="number" min="1" max="100" value={calcHpPercent} onChange={e=>setCalcHpPercent(Math.max(1,Math.min(100,Number(e.target.value)||1)))}/></label>
             </div>
           </div>
@@ -316,11 +339,11 @@ function App() {
           <div className="calc-result">
             <div className="calc-versus"><span>{calcAttacker}</span><b>VS</b><span>{calcDefender}</span></div>
             <div className="calc-result-grid"><div><small>TIPO DEL MOVIMIENTO</small><strong>{effectiveMoveType}</strong></div><div><small>POTENCIA BASE</small><strong>{selectedMove?.power||'—'}</strong></div><div><small>EFECTIVIDAD</small><strong className={calcEffect>=2?'super-effective':calcEffect===0?'immune':'normal-effective'}>{selectedMove?.category==='Status'?'NO APLICA':calcEffect===0?'SIN EFECTO':calcEffect+'×'}</strong></div><div><small>STAB</small><strong>{calcStab?'SÍ · 1.5×':'NO'}</strong></div></div>
-            <div className="calc-estimate"><div><small>DAÑO ESTIMADO · ÍNDICE NO OFICIAL</small><b>{estimatedDamage}</b><span>PS / puntos orientativos</span></div><div><small>PS RESTANTES ESTIMADOS</small><b>{Math.round(estimatedRemaining)}%</b><span>partiendo del porcentaje configurado</span></div></div>
+            <div className="calc-estimate"><div><small>DAÑO ESTIMADO · RANGO</small><b>{damageMin}–{damageMax}</b><span>PS de daño · {defenderMaxHP} PS máximos</span></div><div><small>PS RESTANTES ESTIMADOS</small><b>{remainingHP} / {defenderMaxHP}</b><span>{estimatedRemaining}% de vida tras el golpe</span></div></div><div className="calc-hp-meter"><div><span>PS ACTUALES ANTES DEL GOLPE</span><b>{currentTargetHP} / {defenderMaxHP}</b></div><div className="calc-hp-track"><i style={{width:calcHpPercent+'%'}}/></div></div>
             <div className="type-index"><span>MODIFICADORES APLICADOS</span><b>{(weatherBoost*terrainBoost*calcItemBoost*burnPenalty).toFixed(2)}×</b><small>Tipo · STAB · clima · terreno · objeto y quemadura. El estado se muestra como contexto; no todos alteran el daño.</small></div>
           </div>
           {selectedMove&&<p className="notice">{selectedMove.category} · Precisión {selectedMove.accuracy===null?'—':selectedMove.accuracy+'%'} · PP {selectedMove.pp}. {selectedMove.description||''}</p>}
-          <p className="calc-disclaimer">Importante: los campos IV son auxiliares de simulación clásica y no representan una mecánica confirmada de Pokémon Champions. Los valores de ataque y defensa se introducen manualmente. El resultado es una aproximación simplificada, no el cálculo oficial de daño del juego.</p>
+          <p className="calc-disclaimer">Importante: los IV/EV y la fórmula de estadísticas siguen el modelo clásico de Pokémon como referencia de simulación. No deben interpretarse como mecánicas confirmadas de Pokémon Champions. El daño es una estimación simplificada; no contempla todos los modificadores específicos del juego.</p>
           <div className="type-chart-mini"><h3>TABLA DE TIPOS</h3><p>Efectividad de cada tipo de ataque contra los tipos del objetivo seleccionado.</p><div className="type-grid">{types.map(t=><div key={t}><b>{t}</b><span>{effectiveness(t,defender?.types||[])+'×'}</span></div>)}</div></div>
         </div>}
 
