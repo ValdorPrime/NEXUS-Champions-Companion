@@ -262,3 +262,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .calc-disclaimer{font-size:9px;line-height:1.7;color:#d8b98a;border-left:2px solid #c99b55;padding:10px 13px;background:#211b13;margin-top:16px}
 @media(max-width:620px){.hero-walker{width:58px;height:58px}.walker-two{width:76px;height:76px}.walker-three{width:55px;height:55px}.calc-config{padding:13px}.calc-config-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.calc-config-heading{align-items:flex-start;flex-direction:column}.calc-estimate{grid-template-columns:1fr 1fr}.calc-estimate b{font-size:29px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+.slot-pokemon-sprite{width:52px;height:52px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 5px 8px #0009);animation:slotArrival .65s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slotArrival{from{opacity:0;transform:translateX(-28px) translateY(7px) scale(.7)}65%{transform:translateX(4px) translateY(-3px) scale(1.08)}to{opacity:1;transform:translateX(0) translateY(0) scale(1)}}
+.team-slot.occupied .slot-species{max-width:95%}
