@@ -30,6 +30,7 @@ const normalizeSlot = (slot: Partial<Slot> = {}): Slot => ({
   sp: normalizeSP(slot.sp)
 })
 const rosterAdditionsMD = ['Grumpig','Flygon','Zangoose','Seviper','Kecleon','Regirock','Regice','Registeel','Latias','Mega Latias','Latios','Mega Latios','Porygon-Z','Heatran','Mega Heatran','Regigigas','Cryogonal','Cobalion','Terrakion','Virizion','Greninja (Battle Bond)','Regieleki','Regidrago','Grafaiai','Flamigo','Dondozo','Tatsugiri','Mega Tatsugiri']
+const nationalDexIds: Record<string,number> = { Grumpig:326, Flygon:330, Zangoose:335, Seviper:336, Kecleon:352, Regirock:377, Regice:378, Registeel:379, Latias:380, 'Mega Latias':380, Latios:381, 'Mega Latios':381, 'Porygon-Z':474, Heatran:485, 'Mega Heatran':485, Regigigas:486, Cryogonal:615, Cobalion:638, Terrakion:639, Virizion:640, 'Greninja (Battle Bond)':658, Regieleki:894, Regidrago:895, Grafaiai:945, Flamigo:973, Dondozo:977, Tatsugiri:978, 'Mega Tatsugiri':978 }
 const nav: { id: Section; label: string; icon: typeof Compass }[] = [
   { id:'overview',label:'Inicio',icon:Compass }, { id:'builder',label:'Team Builder',icon:Layers3 },
   { id:'pokedex',label:'Pokédex',icon:CircleDot }, { id:'calculator',label:'Calculadora',icon:Activity },
@@ -161,7 +162,7 @@ function App() {
   const allPokemon=useMemo(()=>{
     const base=data?.roster||[]
     const names=new Set(base.map(p=>p.name.toLowerCase()))
-    const extras:PokemonEntry[]=rosterAdditionsMD.filter(n=>!names.has(n.toLowerCase())).map(name=>({name,dexNumber:0,types:[],form:'M-D añadido',abilities:{},championsVerified:false}))
+    const extras:PokemonEntry[]=rosterAdditionsMD.filter(n=>!names.has(n.toLowerCase())).map(name=>({name,dexNumber:nationalDexIds[name]||0,types:[],form:'M-D añadido',abilities:{},championsVerified:false}))
     return [...base,...extras].sort((a,b)=>a.name.localeCompare(b.name))
   },[data])
   const filled=slots.filter(s=>s.species.trim())
