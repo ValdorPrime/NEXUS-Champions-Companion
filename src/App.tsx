@@ -243,7 +243,7 @@ function App() {
     <main>
       <section className="hero reveal"><div className="hero-grid"/>
         <div className="hero-copy"><div className="eyebrow"><span/> COMPETITIVE INTELLIGENCE PLATFORM <span className="eyebrow-line"/></div>
-          <p className="hero-kicker">TU SIGUIENTE VICTORIA COMIENZA AQUÍ</p><h1>BUILD YOUR<br/><em>LEGACY.</em></h1>
+          <p className="hero-kicker">POKÉMON CHAMPIONS · COMPETITIVE HUB</p><h1>NEXUS<em>.</em></h1>
           <p className="hero-description">Construye equipos para Pokémon Champions, estudia coberturas y prepara cada regulación.</p>
           </div>
         <div className="hero-art champions-arena pokeball-stage" aria-label="Poké Ball holográfica de Pokémon Champions">
