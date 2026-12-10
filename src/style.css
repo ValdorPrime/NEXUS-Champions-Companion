@@ -70,3 +70,85 @@
 .readiness-track span{display:block;height:100%;background:linear-gradient(90deg,#328eb8,#78ddff);transition:width .3s ease;box-shadow:0 0 12px #50c8ff66}
 .team-readiness p{font-size:9px;line-height:1.6;color:#7f95a9;margin:9px 0 0}
 @media(max-width:620px){.builder-toolbar>div{min-width:calc(50% - 12px)}.builder-toolbar .team-name-field{min-width:100%}}
+
+
+/* NEXUS 0.4 — data, analysis and battle lab */
+.data-status-card,.team-analysis,.sp-overview,.calculator-panel,.regulation-panel{margin-top:22px;border:1px solid #2a4054;background:linear-gradient(145deg,#101d2a,#0b131d);padding:20px}
+.data-status-card>div{display:flex;align-items:center;gap:10px;color:#72d3ff;font-size:9px;letter-spacing:1.5px}
+.data-status-card>strong{display:flex;align-items:center;gap:8px;margin-top:13px;font-size:11px;color:#dceaf6}
+.data-status-card p,.analysis-footnote{font-size:9px;line-height:1.7;color:#8298ad;margin:10px 0 0}
+.data-ready{color:#83e1c4!important}.data-error{color:#f1bd83!important}
+.spin{animation:spin 1.4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.dex-filters{display:flex;align-items:center;justify-content:space-between;margin:-7px 0 18px;color:#708ba1;font-size:8px;letter-spacing:1.3px}
+.dex-filters select,.calc-grid select{background:#0a121c;border:1px solid #2b4358;color:#d9e9f7;padding:10px 12px;font:inherit;font-size:10px;min-width:150px}
+.dex-card{min-width:0}
+.type-pills{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0}
+.type-pills span{padding:4px 6px;background:#193247;border:1px solid #34556b;color:#a6d9ef;font-size:7px;letter-spacing:.6px}
+.dex-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:9px}
+.dex-stats span{display:flex;justify-content:space-between;background:#09121c;padding:5px;color:#7992a8;font-size:7px}
+.dex-stats b{color:#d8eaf7}
+.analysis-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+.analysis-heading h3,.type-chart-mini h3{font:800 21px 'Barlow Condensed';letter-spacing:1px;color:#e7f3fc;margin:5px 0 0}
+.analysis-heading>span,.analysis-heading>b{font-size:8px;letter-spacing:1px;color:#79cdeb}
+.team-analysis>p,.type-chart-mini p{font-size:10px;line-height:1.7;color:#879caf}
+.weakness-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.weakness-list>div{position:relative;display:grid;grid-template-columns:1fr auto;gap:5px;padding:9px 10px;background:#09121c;border:1px solid #263b4e;overflow:hidden}
+.weakness-list b{font-size:10px;color:#e2eff8}.weakness-list span{font-size:8px;color:#a5b7c7}
+.weakness-list i{height:3px;background:#d69b69;grid-column:1/-1;display:block;max-width:100%}
+.sp-team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sp-team-grid>div{padding:10px;background:#09121c;border:1px solid #263b4e;display:grid;gap:7px}
+.sp-team-grid b{font-size:9px;color:#d9eaf7}.sp-team-grid>div>span{font-size:8px;color:#7f9ab0}
+.sp-editor{margin-top:18px;padding:15px;background:#0a141f;border:1px solid #294258}
+.sp-input-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.sp-input-grid label{display:grid;gap:5px;font-size:8px;letter-spacing:1px;color:#8fa9bf}
+.sp-input-grid input{width:100%;min-width:0;background:#07101a;border:1px solid #2c455b;color:#e6f4ff;padding:9px;font:inherit;font-size:11px}
+.sp-editor>p{font-size:9px;line-height:1.6;color:#8298ad;margin:12px 0 0}
+.calculator-panel{padding:24px}
+.calc-intro h3,.regulation-hero h3{font:800 clamp(30px,5vw,42px) 'Barlow Condensed';color:#edf7ff;margin:8px 0}
+.calc-intro h3 em,.regulation-hero h3 em{font-style:normal;color:#70cfff}
+.calc-intro p,.regulation-hero p{font-size:11px;line-height:1.7;color:#8ca1b5;max-width:600px}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.calc-grid label{display:grid;gap:7px;font-size:8px;letter-spacing:1.3px;color:#8ea8bd}
+.calc-grid .calc-move{grid-column:1/-1}
+.calc-grid select{width:100%}
+.calc-result{margin-top:20px;padding:18px;background:linear-gradient(135deg,#142a3d,#0a141f);border:1px solid #34566d}
+.calc-versus{display:flex;align-items:center;justify-content:space-between;gap:10px;font:700 18px 'Barlow Condensed';color:#eaf5ff}
+.calc-versus b{font-size:10px;color:#6dcfff;letter-spacing:2px}
+.calc-result-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.calc-result-grid>div{padding:10px;background:#07111b;border:1px solid #263e52;display:grid;gap:7px}
+.calc-result-grid small,.type-index span{font-size:7px;letter-spacing:1px;color:#7f98ad}
+.calc-result-grid strong{font:700 17px 'Barlow Condensed';color:#e9f6ff}
+.calc-result-grid .super-effective{color:#f1ad75}.calc-result-grid .immune{color:#d68b8b}.calc-result-grid .normal-effective{color:#83d8ba}
+.type-index{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px;padding-top:13px;border-top:1px solid #ffffff18}
+.type-index b{font:800 26px 'Barlow Condensed';color:#75d5ff}
+.type-index small{flex-basis:100%;font-size:8px;line-height:1.6;color:#8097aa}
+.type-chart-mini{margin-top:24px;padding-top:18px;border-top:1px solid #ffffff18}
+.type-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:12px}
+.type-grid>div{display:flex;justify-content:space-between;gap:4px;padding:7px;background:#09121c;border:1px solid #253d51;font-size:8px;color:#91a9bd}
+.type-grid span{color:#75d4ff;font-weight:700}
+.regulation-hero{padding:24px;background:radial-gradient(ellipse at 90% 20%,#24516a66,transparent 55%),#0a141f;border:1px solid #31536a}
+.regulation-live{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 10px;background:#102b29;border:1px solid #2d6759;color:#91e4c8;font-size:8px;letter-spacing:1px}
+.regulation-live i{width:6px;height:6px;background:#78dfbb;border-radius:50%;box-shadow:0 0 9px #78dfbb}
+.regulation-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+.regulation-facts>div{display:grid;gap:7px;padding:13px;background:#0a141f;border:1px solid #263e52}
+.regulation-facts small{font-size:7px;letter-spacing:1px;color:#7e97ad}
+.regulation-facts b{font:700 17px 'Barlow Condensed';color:#dcebf7}
+.regulation-details{margin-top:20px;padding:18px;background:#0b1520;border:1px solid #263e52}
+.regulation-details h3{font:800 22px 'Barlow Condensed';letter-spacing:1px;color:#eaf5fc;margin:0 0 10px}
+.regulation-details p{font-size:10px;line-height:1.8;color:#91a6b9}
+.mega-list{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0}
+.mega-list span{padding:8px 10px;background:#19364b;border:1px solid #365c74;color:#a7e0fa;font-size:9px}
+.data-source-box{display:grid;gap:8px;margin-top:12px;padding:15px;border:1px solid #2b4358;background:#09121c}
+.data-source-box b{font-size:8px;letter-spacing:1.4px;color:#7e99b0}
+.data-source-box a{font-size:10px;color:#80d6ff;text-decoration:none}
+.data-source-box small{font-size:8px;line-height:1.6;color:#7e93a7}
+@media(max-width:620px){
+  .data-status-card,.team-analysis,.sp-overview,.calculator-panel,.regulation-panel{padding:15px}
+  .weakness-list,.sp-team-grid{grid-template-columns:1fr 1fr}
+  .calc-grid{grid-template-columns:1fr}
+  .calc-grid .calc-move{grid-column:auto}
+  .calc-result-grid{grid-template-columns:repeat(2,1fr)}
+  .type-grid{grid-template-columns:repeat(3,1fr)}
+  .regulation-facts{grid-template-columns:repeat(2,1fr)}
+  .sp-input-grid{grid-template-columns:repeat(2,1fr)}
+}
