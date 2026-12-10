@@ -116,7 +116,7 @@ function App() {
   const allPokemon=useMemo(()=>{
     const base=data?.roster||[]
     const names=new Set(base.map(p=>p.name.toLowerCase()))
-    const extras=rosterAdditionsMD.filter(n=>!names.has(n.toLowerCase())).map(name=>({name,dexNumber:0,types:[],form:'M-D añadido',abilities:{},championsVerified:false}))
+    const extras:PokemonEntry[]=rosterAdditionsMD.filter(n=>!names.has(n.toLowerCase())).map(name=>({name,dexNumber:0,types:[],form:'M-D añadido',abilities:{},championsVerified:false}))
     return [...base,...extras].sort((a,b)=>a.name.localeCompare(b.name))
   },[data])
   const filled=slots.filter(s=>s.species.trim())
