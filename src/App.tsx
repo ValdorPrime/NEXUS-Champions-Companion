@@ -83,6 +83,19 @@ function App() {
   const [calcAttacker,setCalcAttacker]=useState('Charizard')
   const [calcDefender,setCalcDefender]=useState('Venusaur')
   const [calcMove,setCalcMove]=useState('Flamethrower')
+  const [booting,setBooting]=useState(true)
+  const [calcLevel,setCalcLevel]=useState(50)
+  const [calcAttackStat,setCalcAttackStat]=useState(150)
+  const [calcDefenseStat,setCalcDefenseStat]=useState(120)
+  const [calcAttackIV,setCalcAttackIV]=useState(31)
+  const [calcDefenseIV,setCalcDefenseIV]=useState(31)
+  const [calcHpPercent,setCalcHpPercent]=useState(100)
+  const [calcItemBoost,setCalcItemBoost]=useState(1)
+  const [calcWeather,setCalcWeather]=useState('none')
+  const [calcTerrain,setCalcTerrain]=useState('none')
+  const [calcStatus,setCalcStatus]=useState('none')
+  const [hiddenPowerType,setHiddenPowerType]=useState('Dark')
+  const [calcBurn,setCalcBurn]=useState(false)
 
   useEffect(()=>{
     try {
@@ -170,7 +183,7 @@ function App() {
   const selectedMove=data?.moves.find(m=>m.name===calcMove)
   const moveEffect=selectedMove&&selectedMove.category!=='Status'&&defender?effectiveness(selectedMove.type,defender.types):1
   const stab=!!(selectedMove&&selectedMove.category!=='Status'&&attacker?.types.includes(selectedMove.type))
-  const typeIndex=selectedMove?Math.round(selectedMove.power*moveEffect*(stab?1.5:1)):0
+  const effectiveMoveType=selectedMove?.name.toLowerCase().includes('hidden power')?hiddenPowerType:selectedMove?.type||'Normal'\n  const calcEffect=selectedMove&&selectedMove.category!=='Status'&&defender?effectiveness(effectiveMoveType,defender.types):1\n  const calcStab=!!(attacker?.types.includes(effectiveMoveType))\n  const attackStat=Math.max(1,calcAttackStat+Math.floor(calcAttackIV/31*8))\n  const defenseStat=Math.max(1,calcDefenseStat+Math.floor(calcDefenseIV/31*8))\n  const weatherBoost=(calcWeather==='sun'&&effectiveMoveType==='Fire')||(calcWeather==='rain'&&effectiveMoveType==='Water')?1.5:(calcWeather==='sun'&&effectiveMoveType==='Water')||(calcWeather==='rain'&&effectiveMoveType==='Fire')?0.5:1\n  const terrainBoost=calcTerrain===effectiveMoveType?1.3:1\n  const burnPenalty=calcBurn&&selectedMove?.category==='Physical'?0.5:1\n  const estimatedDamage=selectedMove&&selectedMove.power>0?Math.max(1,Math.floor(((((2*calcLevel/5+2)*selectedMove.power*attackStat/defenseStat)/50)+2)*(calcStab?1.5:1)*calcEffect*calcItemBoost*weatherBoost*terrainBoost*burnPenalty)):0\n  const estimatedRemaining=Math.max(0,100-Math.min(100,estimatedDamage*calcHpPercent/100))\n  const typeIndex=selectedMove?Math.round(selectedMove.power*moveEffect*(stab?1.5:1)):0
   const addPokemon=(name:string)=>{
     setSlots(old=>{const i=old.findIndex(s=>!s.species);if(i<0){setNotice('Tu equipo ya tiene seis Pokémon.');return old}return old.map((s,j)=>j===i?{...s,species:name}:s)})
     setSection('builder');setNotice('Pokémon añadido al primer espacio disponible.')
@@ -188,19 +201,19 @@ function App() {
       <div className="top-status"><span className="status-dot"/> SISTEMA EN LÍNEA <span className="avatar">N</span></div>
     </header>
     <main>
-      <section className="hero"><div className="hero-grid"/>
+      <section className="hero reveal"><div className="hero-grid"/>
         <div className="hero-copy"><div className="eyebrow"><span/> COMPETITIVE INTELLIGENCE PLATFORM <span className="eyebrow-line"/></div>
           <p className="hero-kicker">TU SIGUIENTE VICTORIA COMIENZA AQUÍ</p><h1>BUILD YOUR<br/><em>LEGACY.</em></h1>
           <p className="hero-description">Construye equipos para Pokémon Champions, estudia coberturas y prepara cada regulación.</p>
           <div className="hero-actions"><button className="primary-btn" onClick={()=>setSection('builder')}>CREAR EQUIPO <ArrowUpRight size={17}/></button><button className="text-btn" onClick={()=>setSection('pokedex')}>EXPLORAR POKÉDEX <span>↗</span></button></div>
           <div className="hero-meta"><span><i/> SINGLES & DOUBLES</span><span>01 / COMPETITIVE HUB</span></div>
         </div>
-        <div className="hero-art" aria-label="Ilustración abstracta de energía de batalla"><div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="core"><div className="core-inner"><Zap size={62}/></div></div><div className="art-label label-top">NEXUS CORE <b>01</b></div><div className="art-label label-bottom">BATTLE SYSTEM <b>ONLINE</b></div><div className="floating-card"><span className="tiny-dot"/> TEAM ANALYSIS <strong>READY</strong></div></div>
+        <div className="hero-art" aria-label="Ilustración abstracta de energía de batalla"><img className="hero-walker walker-one" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="Pikachu"/><img className="hero-walker walker-two" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/6.png" alt="Charizard"/><img className="hero-walker walker-three" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/448.png" alt="Lucario"/><div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="core"><div className="core-inner"><Zap size={62}/></div></div><div className="art-label label-top">NEXUS CORE <b>01</b></div><div className="art-label label-bottom">BATTLE SYSTEM <b>ONLINE</b></div><div className="floating-card"><span className="tiny-dot"/> TEAM ANALYSIS <strong>READY</strong></div></div>
         <div className="hero-index">N / 001</div>
       </section>
-      <section className="format-strip"><div><span className="section-index">01</span><span className="strip-title">ELIGE TU CAMPO DE BATALLA</span></div><div className="format-switch"><button className={format==='Singles'?'selected':''} onClick={()=>setFormat('Singles')}><Swords size={15}/> SINGLES</button><button className={format==='Doubles'?'selected':''} onClick={()=>setFormat('Doubles')}><Target size={15}/> DOUBLES</button></div><span className="format-note">FORMATO ACTIVO <b>{format.toUpperCase()}</b></span></section>
+      <section className="format-strip reveal"><div><span className="section-index">01</span><span className="strip-title">ELIGE TU CAMPO DE BATALLA</span></div><div className="format-switch"><button className={format==='Singles'?'selected':''} onClick={()=>setFormat('Singles')}><Swords size={15}/> SINGLES</button><button className={format==='Doubles'?'selected':''} onClick={()=>setFormat('Doubles')}><Target size={15}/> DOUBLES</button></div><span className="format-note">FORMATO ACTIVO <b>{format.toUpperCase()}</b></span></section>
 
-      {section==='overview'&&<section className="modules">
+      {section==='overview'&&<section className="modules reveal">
         <div className="section-heading"><div><p className="eyebrow">CONTROL CENTER / 2026</p><h2>Todo lo que necesitas.<br/><em>En un solo lugar.</em></h2></div><p className="heading-note">Una suite competitiva para construir, estudiar y preparar tus combates.</p></div>
         <div className="module-grid">
           <button className="module-card featured" onClick={()=>setSection('builder')}><span className="card-number">01 / BUILD</span><Layers3 size={25}/><h3>TEAM<br/>BUILDER</h3><p>Construye equipos con puntos de estadísticas y movimientos.</p><span className="card-arrow"><ArrowUpRight/></span></button>
@@ -211,7 +224,7 @@ function App() {
         <div className="data-status-card"><div><Database size={18}/><span>BASE DE DATOS</span></div>{dataStatus==='ready'?<strong className="data-ready"><CheckCircle2 size={16}/> CONECTADA · {data?.roster.length||0} FORMAS EN EL SNAPSHOT</strong>:dataStatus==='loading'?<strong><RefreshCw size={15} className="spin"/> CARGANDO DATOS COMPETITIVOS…</strong>:<strong className="data-error"><AlertTriangle size={16}/> DATOS NO DISPONIBLES</strong>}<p>Datos comunitarios de referencia, snapshot 1.1 (16 abr 2026). No equivalen a una lista oficial completa de la regulación M-D.</p></div>
       </section>}
 
-      {section!=='overview'&&<section className="workspace">
+      {section!=='overview'&&<section className="workspace reveal">
         <div className="workspace-top"><div><p className="eyebrow">NEXUS / MODULE</p><h2>{nav.find(n=>n.id===section)?.label}<em>.</em></h2></div><span className="prototype-tag">{section==='builder'?'TEAM BUILDER / BETA':section==='pokedex'?'DATABASE / REFERENCE':section==='calculator'?'BATTLE LAB / BETA':'REGULATION / M-D'}</span></div>
 
         {section==='builder'&&<div className="builder-panel">
@@ -241,9 +254,41 @@ function App() {
           <div className="calc-intro"><span className="muted-label">BATTLE LAB / TYPE MATCHUP</span><h3>CALCULADORA <em>DE EFECTIVIDAD</em></h3><p>Compara un movimiento con los tipos del objetivo. Esta primera versión calcula efectividad y un índice orientativo de potencia; no predice PS restantes.</p></div>
           {dataStatus==='loading'&&<p className="notice">Cargando movimientos y datos de combate…</p>}
           {dataStatus==='error'&&<div className="validation-warning">No se pudo cargar la base de datos. Comprueba la conexión e inténtalo más tarde.</div>}
-          <div className="calc-grid"><label>ATACANTE<select value={calcAttacker} onChange={e=>{setCalcAttacker(e.target.value);const moves=getLearnedMoves(e.target.value).filter(n=>data?.moves.some(m=>m.name===n));if(moves.length)setCalcMove(moves[0])}}>{allPokemon.map(p=><option key={p.name}>{p.name}</option>)}</select></label><label>OBJETIVO<select value={calcDefender} onChange={e=>setCalcDefender(e.target.value)}>{allPokemon.map(p=><option key={p.name}>{p.name}</option>)}</select></label><label className="calc-move">MOVIMIENTO<select value={calcMove} onChange={e=>setCalcMove(e.target.value)}>{attackerMoves.length?attackerMoves.map(n=><option key={n}>{n}</option>):<option value="">Sin movimientos cargados para esta especie</option>}</select></label></div>
-          <div className="calc-result"><div className="calc-versus"><span>{calcAttacker}</span><b>VS</b><span>{calcDefender}</span></div><div className="calc-result-grid"><div><small>TIPO DEL MOVIMIENTO</small><strong>{selectedMove?.type||'—'}</strong></div><div><small>POTENCIA BASE</small><strong>{selectedMove?.power||'—'}</strong></div><div><small>EFECTIVIDAD</small><strong className={moveEffect>=2?'super-effective':moveEffect===0?'immune':'normal-effective'}>{selectedMove?.category==='Status'?'NO APLICA':moveEffect===0?'SIN EFECTO':moveEffect+'×'}</strong></div><div><small>STAB</small><strong>{stab?'SÍ · 1.5×':'NO'}</strong></div></div><div className="type-index"><span>ÍNDICE DE POTENCIA POR TIPO</span><b>{typeIndex}</b><small>Potencia × efectividad × STAB. No es daño real ni incluye estadísticas, SP, objetos o habilidades.</small></div></div>
+          <div className="calc-grid">
+            <label>ATACANTE<select value={calcAttacker} onChange={e=>{setCalcAttacker(e.target.value);const moves=getLearnedMoves(e.target.value).filter(n=>data?.moves.some(m=>m.name===n));if(moves.length)setCalcMove(moves[0])}}>{allPokemon.map(p=><option key={p.name}>{p.name}</option>)}</select></label>
+            <label>OBJETIVO<select value={calcDefender} onChange={e=>setCalcDefender(e.target.value)}>{allPokemon.map(p=><option key={p.name}>{p.name}</option>)}</select></label>
+            <label className="calc-move">MOVIMIENTO<select value={calcMove} onChange={e=>setCalcMove(e.target.value)}>{attackerMoves.length?attackerMoves.map(n=><option key={n}>{n}</option>):<option value="">Sin movimientos cargados para esta especie</option>}</select></label>
+          </div>
+          {selectedMove?.name.toLowerCase().includes('hidden power')&&<div className="calc-config"><label>TIPO DE PODER OCULTO<select value={hiddenPowerType} onChange={e=>setHiddenPowerType(e.target.value)}>{types.map(t=><option key={t}>{t}</option>)}</select></label></div>}
+          <div className="calc-config">
+            <div className="calc-config-heading"><span className="muted-label">01 / ESTADÍSTICAS Y NIVEL</span><b>CONFIGURACIÓN DEL COMBATE</b></div>
+            <div className="calc-config-grid">
+              <label>NIVEL<input type="number" min="1" max="100" value={calcLevel} onChange={e=>setCalcLevel(Math.max(1,Math.min(100,Number(e.target.value)||1)))}/></label>
+              <label>ATAQUE / AT. ESP.<input type="number" min="1" value={calcAttackStat} onChange={e=>setCalcAttackStat(Math.max(1,Number(e.target.value)||1))}/></label>
+              <label>DEFENSA / DEF. ESP.<input type="number" min="1" value={calcDefenseStat} onChange={e=>setCalcDefenseStat(Math.max(1,Number(e.target.value)||1))}/></label>
+              <label>IV ATACANTE (CLÁSICO)<input type="number" min="0" max="31" value={calcAttackIV} onChange={e=>setCalcAttackIV(Math.max(0,Math.min(31,Number(e.target.value)||0)))}/></label>
+              <label>IV DEFENSOR (CLÁSICO)<input type="number" min="0" max="31" value={calcDefenseIV} onChange={e=>setCalcDefenseIV(Math.max(0,Math.min(31,Number(e.target.value)||0)))}/></label>
+              <label>PS ACTUALES DEL OBJETIVO · %<input type="number" min="1" max="100" value={calcHpPercent} onChange={e=>setCalcHpPercent(Math.max(1,Math.min(100,Number(e.target.value)||1)))}/></label>
+            </div>
+          </div>
+          <div className="calc-config">
+            <div className="calc-config-heading"><span className="muted-label">02 / CONDICIONES</span><b>CAMPO Y ESTADO</b></div>
+            <div className="calc-config-grid">
+              <label>OBJETO DEL ATACANTE<select value={calcItemBoost} onChange={e=>setCalcItemBoost(Number(e.target.value))}><option value="1">Sin modificador</option><option value="1.1">Aumento ×1.1</option><option value="1.2">Aumento ×1.2</option><option value="1.3">Aumento ×1.3</option><option value="1.5">Aumento ×1.5</option></select></label>
+              <label>CLIMA<select value={calcWeather} onChange={e=>setCalcWeather(e.target.value)}><option value="none">Sin clima</option><option value="sun">Sol intenso</option><option value="rain">Lluvia</option></select></label>
+              <label>TERRENO<select value={calcTerrain} onChange={e=>setCalcTerrain(e.target.value)}><option value="none">Sin terreno</option>{types.map(t=><option key={t} value={t}>{t}</option>)}</select></label>
+              <label>ESTADO DEL ATACANTE<select value={calcStatus} onChange={e=>setCalcStatus(e.target.value)}><option value="none">Sin estado</option><option value="burn">Quemado</option><option value="paralysis">Parálisis</option><option value="poison">Envenenado</option><option value="sleep">Dormido</option><option value="freeze">Congelado</option></select></label>
+              <label className="calc-check"><input type="checkbox" checked={calcBurn} onChange={e=>setCalcBurn(e.target.checked)}/> Aplicar penalización de quemadura a movimientos físicos</label>
+            </div>
+          </div>
+          <div className="calc-result">
+            <div className="calc-versus"><span>{calcAttacker}</span><b>VS</b><span>{calcDefender}</span></div>
+            <div className="calc-result-grid"><div><small>TIPO DEL MOVIMIENTO</small><strong>{effectiveMoveType}</strong></div><div><small>POTENCIA BASE</small><strong>{selectedMove?.power||'—'}</strong></div><div><small>EFECTIVIDAD</small><strong className={calcEffect>=2?'super-effective':calcEffect===0?'immune':'normal-effective'}>{selectedMove?.category==='Status'?'NO APLICA':calcEffect===0?'SIN EFECTO':calcEffect+'×'}</strong></div><div><small>STAB</small><strong>{calcStab?'SÍ · 1.5×':'NO'}</strong></div></div>
+            <div className="calc-estimate"><div><small>DAÑO ESTIMADO · ÍNDICE NO OFICIAL</small><b>{estimatedDamage}</b><span>PS / puntos orientativos</span></div><div><small>PS RESTANTES ESTIMADOS</small><b>{Math.round(estimatedRemaining)}%</b><span>partiendo del porcentaje configurado</span></div></div>
+            <div className="type-index"><span>MODIFICADORES APLICADOS</span><b>{(weatherBoost*terrainBoost*calcItemBoost*burnPenalty).toFixed(2)}×</b><small>Tipo · STAB · clima · terreno · objeto y quemadura. El estado se muestra como contexto; no todos alteran el daño.</small></div>
+          </div>
           {selectedMove&&<p className="notice">{selectedMove.category} · Precisión {selectedMove.accuracy===null?'—':selectedMove.accuracy+'%'} · PP {selectedMove.pp}. {selectedMove.description||''}</p>}
+          <p className="calc-disclaimer">Importante: los campos IV son auxiliares de simulación clásica y no representan una mecánica confirmada de Pokémon Champions. Los valores de ataque y defensa se introducen manualmente. El resultado es una aproximación simplificada, no el cálculo oficial de daño del juego.</p>
           <div className="type-chart-mini"><h3>TABLA DE TIPOS</h3><p>Efectividad de cada tipo de ataque contra los tipos del objetivo seleccionado.</p><div className="type-grid">{types.map(t=><div key={t}><b>{t}</b><span>{effectiveness(t,defender?.types||[])+'×'}</span></div>)}</div></div>
         </div>}
 
@@ -267,7 +312,7 @@ function App() {
       <div className="editor-actions"><button className="primary-btn" onClick={()=>setEditing(null)}>LISTO</button><button className="outline-btn" onClick={()=>{updateSlot(editing,emptySlot());setEditing(null)}}>QUITAR POKÉMON</button></div>
     </section></div>}
 
-    <footer><span className="footer-brand">NEXUS<span> / </span>CHAMPIONS COMPANION</span><span>UNOFFICIAL FAN PROJECT · NOT AFFILIATED WITH THE POKÉMON COMPANY</span><span>BUILD 0.4.0 <Cpu size={13}/></span></footer>
+    <footer><span className="footer-brand">NEXUS<span> / </span>CHAMPIONS COMPANION</span><span>UNOFFICIAL FAN PROJECT · NOT AFFILIATED WITH THE POKÉMON COMPANY</span><span>BUILD 0.5.0 <Cpu size={13}/></span></footer>
   </div>
 }
 export default App
