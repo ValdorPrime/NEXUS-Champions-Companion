@@ -22,6 +22,8 @@ function App() {
   const [editing, setEditing] = useState<number | null>(null)
   const [savedTeams, setSavedTeams] = useState<Team[]>([])
   const [notice, setNotice] = useState('')
+  const [dexQuery, setDexQuery] = useState('')
+  const dexResults = rosterAdditionsMD.filter(name => name.toLowerCase().includes(dexQuery.trim().toLowerCase()))
   useEffect(() => { try { setSavedTeams(JSON.parse(localStorage.getItem('nexus-teams') || '[]')) } catch { setSavedTeams([]) } }, [])
   const filled = slots.filter(s => s.species.trim())
   const duplicateSpecies = useMemo(() => filled.filter((s, i) => filled.findIndex(x => x.species.trim().toLowerCase() === s.species.trim().toLowerCase()) !== i).map(s => s.species), [slots])
@@ -77,7 +79,13 @@ function App() {
           <p className="notice">Catálogo inicial: incorporaciones identificadas para M-D. Puedes escribir otras especies manualmente; la legalidad completa todavía no está verificada. Los equipos se guardan localmente en este dispositivo.</p>
           <div className="saved-teams"><h3>EQUIPOS GUARDADOS <span>{savedTeams.length}</span></h3>{savedTeams.length === 0 ? <p>Aún no tienes equipos guardados.</p> : savedTeams.map(t=><div className="saved-team" key={t.id}><button onClick={() => loadTeam(t)}><b>{t.name}</b><small>{t.format} · {t.slots.filter(s=>s.species).length} Pokémon</small></button><button className="delete-team" onClick={() => deleteTeam(t.id)} aria-label={'Eliminar '+t.name}><Trash2 size={16}/></button></div>)}</div>
         </div>}
-        {section === 'pokedex' && <div className="empty-state"><Search size={30}/><h3>CHAMPIONS DEX</h3><p>La Pokédex completa se añadirá cuando el catálogo de especies, formas y disponibilidad esté contrastado.</p><p className="data-note">M-D: {rosterAdditionsMD.length} incorporaciones identificadas en fuentes secundarias. No representa el roster completo.</p></div>}
+        {section === 'pokedex' && <div className="dex-panel">
+          <div className="dex-intro"><div><span className="muted-label">CATÁLOGO DE REFERENCIA / M-D</span><h3>CHAMPIONS <em>DEX</em></h3><p>Busca entre las incorporaciones identificadas para esta regulación. Esta lista es parcial y no confirma por sí sola la legalidad en combate.</p></div><div className="dex-count"><b>{dexResults.length}</b><span>RESULTADOS</span></div></div>
+          <div className="dex-search"><Search size={17}/><input value={dexQuery} onChange={e => setDexQuery(e.target.value)} placeholder="Buscar Pokémon o forma..." aria-label="Buscar Pokémon"/>{dexQuery && <button onClick={() => setDexQuery('')} aria-label="Limpiar búsqueda"><X size={15}/></button>}</div>
+          <div className="dex-grid">{dexResults.map((name,i)=><article className="dex-card" key={name}><span className="dex-number">REF. {String(i+1).padStart(2,'0')}</span><div className="dex-orb"><CircleDot size={25}/></div><h4>{name}</h4><span className="dex-status">INCORPORACIÓN IDENTIFICADA</span><button onClick={() => { setSlots(old => { const index=old.findIndex(s => !s.species); if(index < 0) { setNotice('Tu equipo ya tiene seis Pokémon.'); return old } return old.map((s,j)=>j===index?{...s,species:name}:s) }); setSection('builder'); setNotice('Pokémon añadido al primer espacio disponible.'); }}>AÑADIR AL EQUIPO <Plus size={13}/></button></article>)}</div>
+          {dexResults.length === 0 && <div className="empty-state"><Search size={25}/><h3>SIN RESULTADOS</h3><p>No encontramos coincidencias en esta lista de referencia.</p></div>}
+          <p className="data-note">Fuente de trabajo: lista parcial de incorporaciones M-D identificadas en fuentes secundarias. Pendiente de contraste oficial completo.</p>
+        </div>}
         {section === 'calculator' && <div className="empty-state"><Activity size={30}/><h3>ANÁLISIS DE COMBATE</h3><p>La calculadora se implementará con estadísticas, habilidades, movimientos y reglas verificadas del juego.</p></div>}
         {section === 'regulations' && <div className="empty-state"><Shield size={30}/><h3>REGULATION M-D</h3><p>Temporada M-9: del 2 de diciembre de 2026 al 6 de enero de 2027. La regulación M-D figura activa desde el 2 de diciembre.</p><p className="data-note">La información del roster y los detalles competitivos se mostrarán con su fuente y fecha de verificación.</p></div>}
       </section>}
