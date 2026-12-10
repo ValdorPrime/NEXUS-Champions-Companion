@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Activity, ArrowUpRight, CircleDot, Compass, Cpu, Layers3, Menu, Plus, Search, Shield, Swords, Target, Trash2, Download, Save, X, Database, AlertTriangle, CheckCircle2, RefreshCw } from 'lucide-react'
 import './style.css'
+import ThreePokeball from './ThreePokeball'
 
 type Section = 'overview' | 'builder' | 'pokedex' | 'calculator' | 'regulations'
 type StatKey = 'hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe'
@@ -136,25 +137,6 @@ function App() {
     return ()=>window.clearTimeout(timer)
   },[])
   useEffect(()=>{
-    const stage=document.querySelector<HTMLElement>('.champions-ball')
-    if(!stage)return
-    let frame=0
-    const update=()=>{
-      if(frame)return
-      frame=window.requestAnimationFrame(()=>{
-        const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight)
-        const progress=Math.min(1,Math.max(0,window.scrollY/max))
-        stage.style.setProperty('--scroll-rotation',String(progress*720)+'deg')
-        stage.style.setProperty('--scroll-tilt',String(Math.sin(progress*Math.PI*2)*9)+'deg')
-        frame=0
-      })
-    }
-    update()
-    window.addEventListener('scroll',update,{passive:true})
-    window.addEventListener('resize',update)
-    return ()=>{window.removeEventListener('scroll',update);window.removeEventListener('resize',update);if(frame)window.cancelAnimationFrame(frame)}
-  },[])
-  useEffect(()=>{
     const nodes=Array.from(document.querySelectorAll<HTMLElement>('.reveal'))
     const pieces=Array.from(document.querySelectorAll<HTMLElement>('.puzzle-piece'))
     if(!('IntersectionObserver' in window)){
@@ -275,11 +257,11 @@ function App() {
           <p className="hero-kicker">POKÉMON CHAMPIONS · COMPETITIVE HUB</p>
           <p className="hero-description">Construye equipos para Pokémon Champions, estudia coberturas y prepara cada regulación.</p>
           </div>
-        <div className="hero-art champions-arena pokeball-stage" aria-label="Ultra Ball tridimensional de Pokémon Champions"><h1 className="hero-wordmark">NEXUS</h1>
+        <div className="hero-art champions-arena pokeball-stage" aria-label="Poké Ball tridimensional de Pokémon Champions"><h1 className="hero-wordmark">NEXUS</h1>
           <div className="energy-line energy-line-a"/><div className="energy-line energy-line-b"/><div className="energy-line energy-line-c"/>
           <div className="arena-ring arena-ring-one"/><div className="arena-ring arena-ring-two"/><div className="arena-ring arena-ring-three"/>
           <div className="ball-shadow"/>
-          <div className="champions-emblem"><div className="champions-ball"><span/></div></div>
+          <div className="champions-emblem"><ThreePokeball /></div>
           <div className="ball-glint"/>
           <div className="arena-caption"><b>POKÉMON</b><strong>CHAMPIONS</strong><span>COMPETITIVE BATTLE ARENA</span></div>
           <div className="arena-floor"/>
