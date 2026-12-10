@@ -152,3 +152,6 @@
   .regulation-facts{grid-template-columns:repeat(2,1fr)}
   .sp-input-grid{grid-template-columns:repeat(2,1fr)}
 }
+
+.dex-abilities{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.dex-abilities span{font-size:7px;color:#8fa9bc;background:#101d29;border:1px solid #263d50;padding:4px 5px}
