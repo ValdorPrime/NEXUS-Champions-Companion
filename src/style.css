@@ -734,3 +734,29 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
  .hero .ball-glint{top:42px!important;height:245px!important}
 }
 @media(prefers-reduced-motion:reduce){.hero .champions-ball{animation:none!important;transform:none!important}}
+
+
+/* 0.9.3 — scroll assembly: reveal each puzzle tile independently */
+.puzzle-piece{
+  opacity:0;
+  transform:translate3d(0,58px,0) scale(.88) rotateX(12deg);
+  filter:blur(9px) brightness(.72);
+  transform-origin:50% 100%;
+  transition:opacity .72s ease,transform .9s cubic-bezier(.16,.82,.22,1),filter .9s ease;
+  will-change:transform,opacity,filter;
+}
+.puzzle-piece.piece-visible{
+  opacity:1;
+  transform:translate3d(0,0,0) scale(1) rotateX(0);
+  filter:blur(0) brightness(1);
+}
+.puzzle-piece:nth-child(2n).piece-visible{transition-delay:.12s}
+.puzzle-piece:nth-child(3n).piece-visible{transition-delay:.22s}
+.puzzle-piece:nth-child(4n).piece-visible{transition-delay:.32s}
+.team-slot.puzzle-piece{transform:translate3d(0,42px,0) scale(.9);transition:opacity .65s ease,transform .8s cubic-bezier(.16,.82,.22,1),filter .8s ease}
+.team-slot.puzzle-piece.piece-visible{transform:translate3d(0,0,0) scale(1)}
+@media(prefers-reduced-motion:reduce){
+  .puzzle-piece,.puzzle-piece.piece-visible,.team-slot.puzzle-piece,.team-slot.puzzle-piece.piece-visible{
+    opacity:1!important;transform:none!important;filter:none!important;transition:none!important
+  }
+}
