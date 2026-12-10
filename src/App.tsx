@@ -37,6 +37,30 @@ function App() {
   }
   const loadTeam = (team: Team) => { setTeamName(team.name); setFormat(team.format); setSlots(team.slots); setNotice('Equipo cargado.') }
   const deleteTeam = (id: number) => { const next = savedTeams.filter(t => t.id !== id); setSavedTeams(next); localStorage.setItem('nexus-teams', JSON.stringify(next)); setNotice('Equipo eliminado.') }
+  const importTeam = async (file: File) => {
+    try {
+      const parsed = JSON.parse(await file.text()) as Partial<Team> & { slots?: Partial<Slot>[]; name?: string; format?: string }
+      if (!Array.isArray(parsed.slots) || parsed.slots.length > 6) throw new Error('El archivo debe contener hasta seis espacios de equipo.')
+      const importedSlots = Array.from({ length: 6 }, (_, i) => {
+        const slot = parsed.slots?.[i] || {}
+        return {
+          species: typeof slot.species === 'string' ? slot.species.slice(0, 60) : '',
+          nickname: typeof slot.nickname === 'string' ? slot.nickname.slice(0, 60) : '',
+          item: typeof slot.item === 'string' ? slot.item.slice(0, 60) : '',
+          ability: typeof slot.ability === 'string' ? slot.ability.slice(0, 60) : '',
+          nature: typeof slot.nature === 'string' ? slot.nature.slice(0, 30) : '',
+          moves: Array.from({ length: 4 }, (_, j) => typeof slot.moves?.[j] === 'string' ? slot.moves[j]!.slice(0, 60) : '')
+        }
+      })
+      setSlots(importedSlots)
+      setTeamName(typeof parsed.name === 'string' ? parsed.name.slice(0, 60) : 'Equipo importado')
+      setFormat(parsed.format === 'Doubles' ? 'Doubles' : 'Singles')
+      setSection('builder')
+      setNotice('Equipo importado. Revísalo antes de usarlo: no se valida la legalidad competitiva.')
+    } catch (error) {
+      setNotice(error instanceof Error ? 'No se pudo importar: ' + error.message : 'El archivo JSON no es válido.')
+    }
+  }
   const exportTeam = () => {
     const payload = JSON.stringify({ app: 'NEXUS Champions Companion', regulation: 'M-D', name: teamName, format, slots }, null, 2)
     const url = URL.createObjectURL(new Blob([payload], { type: 'application/json' }))
@@ -73,7 +97,7 @@ function App() {
         {section === 'builder' && <div className="builder-panel">
           <div className="builder-toolbar"><div><span className="muted-label">FORMATO</span><strong>{format}</strong></div><div><span className="muted-label">POKÉMON AÑADIDOS</span><strong>{filled.length} / 6</strong></div><div className="team-name-field"><span className="muted-label">NOMBRE DEL EQUIPO</span><input value={teamName} onChange={e => setTeamName(e.target.value)} aria-label="Nombre del equipo"/></div><button className="outline-btn" onClick={() => setFormat(format === 'Singles' ? 'Doubles' : 'Singles')}>CAMBIAR FORMATO</button></div>
           <div className="team-slots">{slots.map((slot,i)=><button className={slot.species ? 'team-slot occupied' : 'team-slot'} key={i} onClick={() => setEditing(i)}><span>0{i+1}</span>{slot.species ? <><b className="slot-species">{slot.nickname || slot.species}</b><small>{slot.item || 'Sin objeto asignado'}</small><em>EDITAR</em></> : <><Plus size={24}/><b>AÑADIR POKÉMON</b></>}</button>)}</div>
-          <div className="builder-actions"><button className="primary-btn" onClick={saveTeam}><Save size={16}/> GUARDAR EQUIPO</button><button className="outline-btn" onClick={exportTeam}><Download size={15}/> EXPORTAR JSON</button><button className="outline-btn" onClick={() => { setSlots(Array.from({length:6},emptySlot)); setNotice('Equipo nuevo listo.'); }}>LIMPIAR EQUIPO</button></div>
+          <div className="builder-actions"><button className="primary-btn" onClick={saveTeam}><Save size={16}/> GUARDAR EQUIPO</button><button className="outline-btn" onClick={exportTeam}><Download size={15}/> EXPORTAR JSON</button><label className="outline-btn import-team-btn"><Download size={15}/> IMPORTAR JSON<input type="file" accept="application/json,.json" onChange={e => { const file=e.target.files?.[0]; if(file) void importTeam(file); e.currentTarget.value='' }} /></label><button className="outline-btn" onClick={() => { setSlots(Array.from({length:6},emptySlot)); setNotice('Equipo nuevo listo.'); }}>LIMPIAR EQUIPO</button></div>
           {(duplicateSpecies.length > 0 || duplicateItems.length > 0) && <div className="validation-warning">Revisa las reglas: {duplicateSpecies.length > 0 && 'hay especies repetidas. '}{duplicateItems.length > 0 && 'hay objetos repetidos.'} La regla de torneo prohíbe repetir número de Pokédex y objeto.</div>}
           {notice && <p className="notice">{notice}</p>}
           <p className="notice">Catálogo inicial: incorporaciones identificadas para M-D. Puedes escribir otras especies manualmente; la legalidad completa todavía no está verificada. Los equipos se guardan localmente en este dispositivo.</p>
