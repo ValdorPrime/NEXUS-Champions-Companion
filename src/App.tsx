@@ -136,6 +136,25 @@ function App() {
     return ()=>window.clearTimeout(timer)
   },[])
   useEffect(()=>{
+    const stage=document.querySelector<HTMLElement>('.champions-ball')
+    if(!stage)return
+    let frame=0
+    const update=()=>{
+      if(frame)return
+      frame=window.requestAnimationFrame(()=>{
+        const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight)
+        const progress=Math.min(1,Math.max(0,window.scrollY/max))
+        stage.style.setProperty('--scroll-rotation',String(progress*720)+'deg')
+        stage.style.setProperty('--scroll-tilt',String(Math.sin(progress*Math.PI*2)*9)+'deg')
+        frame=0
+      })
+    }
+    update()
+    window.addEventListener('scroll',update,{passive:true})
+    window.addEventListener('resize',update)
+    return ()=>{window.removeEventListener('scroll',update);window.removeEventListener('resize',update);if(frame)window.cancelAnimationFrame(frame)}
+  },[])
+  useEffect(()=>{
     const nodes=Array.from(document.querySelectorAll<HTMLElement>('.reveal'))
     if(!('IntersectionObserver' in window)){nodes.forEach(node=>node.classList.add('is-visible'));return}
     const observer=new IntersectionObserver(entries=>{
